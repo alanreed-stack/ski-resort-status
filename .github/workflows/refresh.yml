@@ -1,18 +1,27 @@
-name: Refresh resort data
+name: Refresh data and deploy
 on:
   schedule:
     - cron: "17 * * * *"   # every hour
   workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: write
-concurrency: refresh
+  pages: write
+  id-token: write
+concurrency:
+  group: refresh-deploy
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/refresh.py
+      - name: Pull fresh resort reports
+        if: github.event_name != 'push'
+        run: python3 scripts/refresh.py
       - name: Commit if the data changed
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -20,3 +29,17 @@ jobs:
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Refresh resort data"
           git push
+      - name: Package the site
+        run: mkdir -p _site/data && cp index.html _site/ && cp data/resorts.json _site/data/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

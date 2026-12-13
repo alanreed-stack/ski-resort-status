@@ -43,8 +43,8 @@ IKON = {"Aspen Snowmass", "Steamboat", "Winter Park", "Copper Mountain", "Arapah
         "The Summit at Snoqualmie", "Mt. Bachelor", "Sunday River", "Sugarloaf", "Loon Mountain",
         "Taos Ski Valley", "Deer Valley", "Solitude", "Brighton", "Alta", "Snowbird", "Snowbasin",
         "Tremblant", "Le Massif de Charlevoix", "Revelstoke", "Red Mountain", "Cypress Mountain",
-        "Panorama", "Sun Peaks", "SilverStar", "Banff Sunshine", "Lake Louise", "Mt. Norquay"}
-IKON_BONUS = {"Tamarack", "Cranmore Mountain", "Grouse Mountain"}
+        "Panorama", "Panorama Mountain", "Sun Peaks", "SilverStar", "Banff Sunshine", "Lake Louise", "Mt. Norquay"}
+IKON_BONUS = {"Tamarack", "Cranmore", "Cranmore Mountain", "Grouse Mountain"}
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; ski-resort-status/1.0)"}
 
@@ -158,7 +158,8 @@ def main():
     if len(resorts) < 50:
         sys.exit(f"only {len(resorts)} resorts parsed; refusing to overwrite data")
     matched = {r["name"] for r in resorts if r["pass"]}
-    missing = sorted((EPIC | IKON | IKON_BONUS) - matched)
+    groups = [EPIC, IKON, IKON_BONUS - {"Cranmore Mountain"}, {"Panorama", "Panorama Mountain"}]
+    missing = sorted(n for g in groups[:3] for n in g if n not in matched and not (n.startswith("Panorama") and matched & groups[3]))
     if missing:
         print("pass names not matched:", ", ".join(missing))
     data = {
@@ -168,6 +169,7 @@ def main():
         "snowpack": snowpack,
         "resorts": sorted(resorts, key=lambda r: (r["st"], r["name"])),
     }
+    path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {len(resorts)} resorts to {path}")
 

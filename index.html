@@ -90,7 +90,7 @@ footer p{max-width:80ch}
 <header>
 <div class="hero">
 <h1>Ski resort status</h1>
-<p class="sub">Where you can ski right now across the US and Canada: what's open, how deep the base is and who got fresh snow. Snapshot of resort reports from <b>Saturday, December 12, 2026</b>.</p>
+<p class="sub">Where you can ski right now across the US and Canada: what's open, how deep the base is and who got fresh snow. <span id="updl">Updated</span> <b id="upd">…</b>.</p>
 <div class="stats" id="stats"></div>
 </div>
 <svg class="mtn" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
@@ -114,216 +114,19 @@ footer p{max-width:80ch}
 <div class="tw"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="dim" style="font-size:14px">Click a resort name for its full conditions. Tap ☆ to save a favorite. Favorites stay pinned to the top and are saved in this browser, so they stay between visits on this device.</p>
 <footer>
-<p><b>About this data.</b> Figures come from each resort's daily report as aggregated by <a href="https://www.onthesnow.com/north-america/skireport">OnTheSnow</a>, collected on December 12, 2026. They are a snapshot and do not update on their own. Resort numbers change through the day, so check the resort before you drive up. Recent snowfall is the reported total for the past 3 days; a dash means the resort didn't report it. Base depth shows a range (base to summit) where the resort gives one. Opening dates for closed resorts are the resorts' projected dates and can slip.</p>
+<p><b>About this data.</b> Figures come from each resort's daily report as aggregated by <a href="https://www.onthesnow.com/north-america/skireport">OnTheSnow</a>, refreshed automatically every hour. The time at the top shows when this copy was last updated. Resort numbers change through the day, so check the resort before you drive up. Recent snowfall is the reported total for the past 3 days; a dash means the resort didn't report it. Base depth shows a range (base to summit) where the resort gives one. Opening dates for closed resorts are the resorts' projected dates and can slip.</p>
 <p><b>Passes.</b> Epic and Ikon columns follow the 2026-27 North American partner lists (including Telluride and the Resorts of the Canadian Rockies on Epic, and Ski Big 3 on Ikon). "Ikon bonus" mountains give 2 days on the full Ikon Pass only. Day limits and blackouts vary by pass tier, so check the pass site before you go.</p>
 <p>Each resort links to its state or province snow report for the latest numbers.</p>
 </footer>
 </main>
 <script>
 {
-const RAW=`Arapahoe Basin|CO|O|19|4|9|8|147|6|
-Aspen Snowmass|CO|O|34|20|41|127|366|8|
-Beaver Creek|CO|O|18|6|25|20|173|10|
-Breckenridge|CO|O|18|21|35|13|188|4|
-Cooper|CO|O|7-9|4|5|41|64|4|
-Copper Mountain|CO|O|22|12|24|19|150|6|
-Crested Butte|CO|O|29|5|15|17|165|5|
-Eldora|CO|O|20-21|7|10|14|63|3|
-Granby Ranch|CO|O|19|3|6|4|45|2|
-Howelsen Hill|CO|O|20|2|4|2|17|3|
-Keystone|CO|O|19|16|21|24|140|8|
-Loveland|CO|O|18|5|10|5|94|5|
-Monarch|CO|O|25|8|9|61|77|2|
-Powderhorn|CO|O|15|1|5|2|54||
-Purgatory|CO|O|22-26|8|12|83|114||
-Steamboat|CO|O|20-34|12|23|14|184|15|
-Telluride|CO|O|29|6|17|16|149|4|
-Vail|CO|O|26|9|33|45|277|13|
-Winter Park|CO|O|18|9|24|26|171|4|
-Wolf Creek|CO|O|42-50|10|11|144|144||
-Echo Mountain|CO|C||||||Dec 18
-Silverton Mountain|CO|C||||||Dec 31
-Sunlight Mountain|CO|C||||||Dec 18
-Alta|UT|O|54|5|8|93|118|7|
-Brian Head|UT|O|29|6|11|55|61||
-Brighton|UT|O|44|7|9|52|67|8|
-Deer Valley|UT|O|24|11|32|40|209|5|
-Park City|UT|O|32|19|41|64|349|8|
-Powder Mountain|UT|O|28|2|8|37|152|8|
-Snowbasin|UT|O|36|4|13|28|114|8|
-Snowbird|UT|O|50|7|14|91|149|5|
-Solitude|UT|O|38|6|8|38|82|6|
-Sundance|UT|O|20|5|10|9|85||
-Beaver Mountain|UT|C||||||Dec 14
-Eagle Point|UT|C||||||Dec 17
-Nordic Valley|UT|C||||||Dec 18
-Grand Targhee|WY|O|44|4|6|59|95|13|
-Hogadon Basin|WY|O|15|1|2|1|28||
-Jackson Hole|WY|O|4-43|10|13|62|141|13|
-Snow King|WY|O|8|2|8|2|41||
-Snowy Range|WY|O|16-21|5|5|20|33||
-White Pine|WY|O|18|2|2|16|27||
-Meadowlark|WY|C||||||Dec 27
-Big Sky|MT|O|29||40|124|320|9|
-Blacktail Mountain|MT|O|16|2|4|12|27|1|
-Bridger Bowl|MT|O|28|8|11||105|15|
-Discovery|MT|O|12-15|4|8|15|74|4|
-Great Divide|MT|O|6-12|3|6|7|127|3|
-Lost Trail Powder Mtn|MT|O|16-25|2|5|21|69|8|
-Montana Snowbowl|MT|O|6-28|1|5|8|37|2|
-Red Lodge Mountain|MT|O|9|4|7|9|70|2|
-Whitefish Mountain|MT|O|1-36|7|14|20|111|2|
-Maverick Mountain|MT|C||||||Dec 12
-Showdown Montana|MT|C||||||Dec 18
-Bogus Basin|ID|O|12-13|5|10||92|1|
-Brundage Mountain|ID|O|25-34|4|6|32|69|8|
-Lookout Pass|ID|O|5-18|2|5|18|59|15|
-Pomerelle|ID|O|25|2|3|13|32|2|
-Schweitzer|ID|O|10-30|3|10|11|92||
-Silver Mountain|ID|O|15|2|7|1|81|4|
-Sun Valley|ID|O|28|9|17|20|124|1|
-Tamarack|ID|O|12-28||7|21|59|10|
-Pebble Creek|ID|C||||||Dec 18
-Soldier Mountain|ID|C||||||Dec 18
-Angel Fire|NM|O|9|5|8|8|95||
-Pajarito|NM|O|12|2|6|4|53||
-Red River|NM|O|10-16|4|7|11|64||
-Sandia Peak|NM|O|8|1|4||35||
-Sipapu|NM|O|12-16|4|6|7|45||
-Ski Apache|NM|O|11|4|11|34|55||
-Ski Santa Fe|NM|O|20|5|7|32|87||
-Taos Ski Valley|NM|O|27|5|13|19|113||
-Enchanted Forest|NM|C||||||Dec 12
-Bear Mountain|CA|O|12-18||7|10|26||
-Bear Valley|CA|O|24-48|7|10||103||
-Boreal|CA|O|24|4|13|32|34||
-Dodge Ridge|CA|O|53|6|11|65|71||
-Donner Ski Ranch|CA|O|9-10|5|8|40|52||
-Heavenly|CA|O|14-20|16|27|30|111||
-Homewood|CA|O|14-39|2|7|7|67||
-Kirkwood|CA|O|26-40|9|13|51|84||
-Mammoth Mountain|CA|O|30-44|22|25|171|180||
-Mountain High|CA|O|18-26|2|14|8|59||
-Mt. Baldy|CA|O|15|1|4|3|26||
-Northstar|CA|O|34|10|20|68|100||
-Palisades Tahoe|CA|O|20-32|17|39|118|296||
-Sierra-at-Tahoe|CA|O|17-27|5|14|27|49||
-China Peak|CA|O|30|5|11|15|54||
-Snow Summit|CA|O|12-18||10|8|33||
-Snow Valley|CA|O|12-18||9|4|32||
-Soda Springs|CA|O|32|5|6|5|19|2|
-Sugar Bowl|CA|O|31-40|7|12|94|105||
-Tahoe Donner|CA|O|24|3|5|2|17|1|
-June Mountain|CA|C||||||Dec 12
-Mt. Shasta Ski Park|CA|C||||||Dec 18
-Yosemite Ski Area|CA|C||||||Dec 26
-49 Degrees North|WA|O|16|2|7|3|90|2|
-Crystal Mountain|WA|O|18-36|6|11|33|85|15|
-Mission Ridge|WA|O|12-20|5|7|23|55|3|
-Alpental|WA|C||||||Dec 26
-Bluewood|WA|C||||||Dec 18
-Mt. Baker|WA|C||||||Dec 18
-Mt. Spokane|WA|C||||||Dec 18
-Stevens Pass|WA|C||||||Dec 13
-Summit at Snoqualmie|WA|C||||||Dec 26
-White Pass|WA|C||||||Dec 18
-Mt. Hood Meadows|OR|O|21|3|12|10|87|22|
-Anthony Lakes|OR|C||||||Dec 12
-Hoodoo|OR|C||||||Dec 18
-Mt. Ashland|OR|C||||||Dec 18
-Mt. Bachelor|OR|C||||||Dec 12
-Mt. Hood Skibowl|OR|C||||||Dec 18
-Timberline Lodge|OR|C||||||Dec 18
-Willamette Pass|OR|C||||||Dec 18
-Bolton Valley|VT|O|5-10|2|6|2|71|1|
-Jay Peak|VT|O|12-36|2|9|6|82|3|
-Killington|VT|O|12-24|7|20|20|155||
-Okemo|VT|O|10-15|3|21|12|121||
-Pico Mountain|VT|O||1|6|2|57||
-Smugglers' Notch|VT|O|12-28|1|8|2|78||
-Stowe|VT|O|8-20|4|12|12|126|3|
-Stratton|VT|O|10|4|14|12|99||
-Sugarbush|VT|O|6-18|2|16|4|111|2|
-Bromley|VT|C||||||Dec 18
-Burke Mountain|VT|C||||||Dec 12
-Mad River Glen|VT|C||||||Dec 18
-Magic Mountain|VT|C||||||Dec 18
-Mount Snow|VT|C||||||Dec 12
-Black Mountain|NH|O|18-48|2|5|5|68||
-Bretton Woods|NH|O|18-24|3|8|3|100||
-Cannon Mountain|NH|O|5-12|2|9|7|98||
-Loon Mountain|NH|O|12-18|4|14|14|73||
-Ragged Mountain|NH|O|12-42|1|5|5|57||
-Waterville Valley|NH|O|30-35|3|10|15|62||
-Wildcat Mountain|NH|O|14|1|5|3|48||
-Cranmore|NH|W|6-12|0|8|0|60||
-Attitash|NH|C||||||Dec 19
-Gunstock|NH|C||||||Dec 18
-Mount Sunapee|NH|C||||||Dec 12
-Pats Peak|NH|C||||||Dec 19
-Saddleback|ME|O|15|2|6|3|68|1|
-Sugarloaf|ME|O|10-24|4|15|6|176||
-Sunday River|ME|O|12-18|6|19|21|140||
-Pleasant Mountain|ME|C||||||Dec 18
-Mt. Abram|ME|C||||||Dec 19
-Camden Snow Bowl|ME|C||||||Dec 19
-Whiteface|NY|O|10-30|3|11|10|97|1|
-Gore Mountain|NY|O|6-12||14|6|108||
-Belleayre|NY|O|6-24|3|8|7|62||
-Hunter Mountain|NY|C||||||Dec 12
-Windham|NY|C||||||Dec 19
-Holiday Valley|NY|C||||||Dec 19
-Greek Peak|NY|C||||||Dec 19
-Bristol Mountain|NY|C||||||Dec 26
-West Mountain|NY|C||||||Dec 12
-Plattekill|NY|C||||||Dec 19
-Whistler Blackcomb|BC|O|52|12|26|84|295|5|
-Revelstoke|BC|O|42|4|5|20|42|15|
-Big White|BC|O|32|5|16|9|119|2|
-Sun Peaks|BC|O|31|8|13|35|144|7|
-SilverStar|BC|O|29|2|10|12|133|7|
-Whitewater|BC|O|40|4|5||105|9|
-Panorama|BC|O|4-17|9|11|15|144|3|
-Powder King|BC|O|26-63|2|3|28|38|16|
-Hudson Bay Mountain|BC|O|42|4|4|25|41||
-Mt Washington|BC|O|14|7|10|5|84||
-Baldy Mountain|BC|O|21|2|4|10|40|3|
-Fernie|BC|C||||||Dec 14
-Red Mountain|BC|C||||||Dec 14
-Apex Mountain|BC|C||||||Dec 16
-Kicking Horse|BC|C||||||Dec 18
-Kimberley|BC|C||||||Dec 18
-Cypress Mountain|BC|C||||||Dec 18
-Grouse Mountain|BC|C||||||Dec 18
-Sasquatch Mountain|BC|C||||||Dec 18
-Mt Seymour|BC|C||||||Dec 19
-Manning Park|BC|C||||||Dec 19
-Banff Sunshine|AB|O|41|7|12|47|140|16|
-Lake Louise|AB|O|38|9|13|16|171|24|
-Marmot Basin|AB|O|25|4|7|33|91|15|
-Mt. Norquay|AB|O|12-14|4|7|10|60|3|
-Nakiska|AB|O|16-23|3|6|8|75|10|
-Castle Mountain|AB|O|15|3|7||117|4|
-WinSport|AB|C||||||Dec 18
-Tremblant|QC|O||7|14|4|102||
-Le Massif de Charlevoix|QC|O|8-10|2|8|6|53|2|
-Mont Saint-Sauveur|QC|O|6|2|9|2|42|2|
-Mont Blanc|QC|O|8|3|7|4|42||
-Mont Orford|QC|O|3|3|7|2|43||
-Stoneham|QC|O|1|3|6||43||
-Bromont|QC|O||1|11|1|125||
-Mont Sainte-Anne|QC|C||||||Dec 17
-Mont Sutton|QC|C||||||Dec 19
-Owl's Head|QC|C||||||Dec 12
-Massif du Sud|QC|C||||||Dec 19
-`;
 const ST={CO:['Colorado','Rockies'],UT:['Utah','Rockies'],WY:['Wyoming','Rockies'],MT:['Montana','Rockies'],ID:['Idaho','Rockies'],NM:['New Mexico','Rockies'],CA:['California','West Coast'],WA:['Washington','West Coast'],OR:['Oregon','West Coast'],VT:['Vermont','Northeast'],NH:['New Hampshire','Northeast'],ME:['Maine','Northeast'],NY:['New York','Northeast'],BC:['British Columbia','Canada'],AB:['Alberta','Canada'],QC:['Quebec','Canada']};
 const SLUG={CO:'colorado',UT:'utah',WY:'wyoming',MT:'montana',ID:'idaho',NM:'new-mexico',CA:'california',WA:'washington',OR:'oregon',VT:'vermont',NH:'new-hampshire',ME:'maine',NY:'new-york',BC:'british-columbia',AB:'alberta',QC:'quebec'};
-const PASS={"Heavenly": "E", "Kirkwood": "E", "Northstar": "E", "Stevens Pass": "E", "Attitash": "E", "Crotched Mountain": "E", "Hunter Mountain": "E", "Mount Snow": "E", "Mount Sunapee": "E", "Okemo": "E", "Stowe": "E", "Wildcat Mountain": "E", "Beaver Creek": "E", "Breckenridge": "E", "Crested Butte": "E", "Keystone": "E", "Park City": "E", "Telluride": "E", "Vail": "E", "Whistler Blackcomb": "E", "Fernie": "E", "Kicking Horse": "E", "Kimberley": "E", "Mont Sainte-Anne": "E", "Nakiska": "E", "Stoneham": "E", "Aspen Snowmass": "I", "Steamboat": "I", "Winter Park": "I", "Copper Mountain": "I", "Arapahoe Basin": "I", "Eldora": "I", "Palisades Tahoe": "I", "Sierra-at-Tahoe": "I", "Mammoth Mountain": "I", "June Mountain": "I", "Bear Mountain": "I", "Snow Summit": "I", "Snow Valley": "I", "Jackson Hole": "I", "Big Sky": "I", "Sun Valley": "I", "Schweitzer": "I", "Stratton": "I", "Sugarbush": "I", "Killington": "I", "Pico Mountain": "I", "Crystal Mountain": "I", "Summit at Snoqualmie": "I", "Mt. Bachelor": "I", "Sunday River": "I", "Sugarloaf": "I", "Loon Mountain": "I", "Taos Ski Valley": "I", "Deer Valley": "I", "Solitude": "I", "Brighton": "I", "Alta": "I", "Snowbird": "I", "Snowbasin": "I", "Tremblant": "I", "Le Massif de Charlevoix": "I", "Revelstoke": "I", "Red Mountain": "I", "Cypress Mountain": "I", "Panorama": "I", "Sun Peaks": "I", "SilverStar": "I", "Banff Sunshine": "I", "Lake Louise": "I", "Mt. Norquay": "I", "Tamarack": "B", "Cranmore": "B", "Grouse Mountain": "B"};
-const FC={"Arapahoe Basin": 4, "Aspen Snowmass": 5, "Beaver Creek": 6, "Breckenridge": 5, "Cooper": 4, "Copper Mountain": 5, "Crested Butte": 3, "Eldora": 2, "Granby Ranch": 3, "Howelsen Hill": 9, "Keystone": 4, "Loveland": 6, "Monarch": 0.8, "Powderhorn": 1, "Steamboat": 10, "Telluride": 2, "Vail": 6, "Winter Park": 6, "Echo Mountain": 0.5, "Silverton Mountain": 1, "Sunlight Mountain": 3, "Alta": 8, "Brighton": 8, "Deer Valley": 4, "Park City": 4, "Powder Mountain": 6, "Snowbasin": 6, "Snowbird": 8, "Solitude": 7, "Sundance": 5, "Beaver Mountain": 8, "Eagle Point": 0.2, "Nordic Valley": 5, "Grand Targhee": 18, "Hogadon Basin": 0.3, "Jackson Hole": 7, "Snow King": 6, "Snowy Range": 4, "White Pine": 1, "Meadowlark": 3, "Maverick Mountain": 6, "Showdown Montana": 12, "Bogus Basin": 5, "Brundage Mountain": 13, "Lookout Pass": 9, "Pomerelle": 2, "Schweitzer": 6, "Silver Mountain": 11, "Sun Valley": 0.2, "Tamarack": 7, "Pebble Creek": 6, "Soldier Mountain": 0.3, "49 Degrees North": 5, "Crystal Mountain": 9, "Mission Ridge": 3, "Alpental": 12, "Bluewood": 14, "Mt. Baker": 18, "Mt. Spokane": 8, "Stevens Pass": 19, "Summit at Snoqualmie": 4, "White Pass": 24, "Mt. Hood Meadows": 13, "Anthony Lakes": 16, "Hoodoo": 7, "Mt. Bachelor": 10, "Mt. Hood Skibowl": 3, "Timberline Lodge": 16, "Willamette Pass": 3, "Bolton Valley": 0.1, "Jay Peak": 0.3, "Smugglers' Notch": 0.1, "Stowe": 0.2, "Burke Mountain": 0, "Saddleback": 0, "Sugarloaf": 0, "Baldy Mountain": 10, "Big White": 10, "Hudson Bay Mountain": 15, "Mt Washington": 6, "Powder King": 7, "Revelstoke": 3, "SilverStar": 6, "Sun Peaks": 2, "Whistler Blackcomb": 18, "Whitewater": 8, "Apex Mountain": 9, "Cypress Mountain": 16, "Fernie": 0.8, "Grouse Mountain": 16, "Kicking Horse": 0.2, "Manning Park": 12, "Mt Seymour": 20, "Red Mountain": 6, "Sasquatch Mountain": 10, "Castle Mountain": 1, "Marmot Basin": 2, "Angel Fire": 3, "Sipapu": 0.7, "Ski Apache": 0.3, "Ski Santa Fe": 1, "Taos Ski Valley": 0.1, "Bromont": 0, "Le Massif de Charlevoix": 0.5, "Mont Blanc": 0.3, "Mont Orford": 0, "Mont Saint-Sauveur": 0.2, "Stoneham": 2, "Tremblant": 1, "Mont Sainte-Anne": 1, "Mont Sutton": 0, "Owl's Head": 0, "Massif du Sud": 0.8};
-const SNOWPACK={"CO": 31, "UT": 110, "CA": 74, "VT": 80, "WY": 28, "BC": 11};
-const n=v=>v===''?null:+v;
-const R=RAW.trim().split('\n').map(l=>{const[name,st,s,base,lo,lt,ro,rt,snow,opens]=l.split('|');const bm=base?Math.max(...base.split('-').map(Number)):null;return{name,fc:FC[name]??null,pass:PASS[name]||'',st,s,base,bm,lo:n(lo),lt:n(lt),ro:n(ro),rt:n(rt),snow:n(snow),opens}});
+const start=D=>{
+const SNOWPACK=D.snowpack||{};
+const R=D.resorts.filter(r=>ST[r.st]).map(r=>({...r,base:r.base?String(r.base):'',opens:r.opens||'',bm:r.base?Math.max(...String(r.base).split('-').map(Number)):null,lo:r.lo??null,lt:r.lt??null,ro:r.ro??null,rt:r.rt??null,snow:r.snow??null,fc:r.fc??null,pass:r.pass||''}));
+{const u=new Date(D.updated);const el=document.getElementById('upd');if(!isNaN(u))el.textContent=u.toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});const live=Date.now()-u<6*3600e3;document.getElementById('updl').textContent=live?'Updated':'Last updated';}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const open=R.filter(r=>r.s!=='C');
 const deep=open.reduce((a,b)=>(b.bm||0)>(a.bm||0)?b:a);
@@ -375,8 +178,8 @@ return `<tr class="det"><td colspan="9"><div class="dp"><div class="row" style="
 <p class="lead">${parts.join(' ')}</p>
 <div class="tiles">${tiles}</div>
 ${!c&&tp!=null?`<div style="font-size:14px;color:var(--mute)">Terrain open: ${r.ro} of ${r.rt} runs<span class="bigbar"><span style="width:${tp}%"></span></span></div>`:''}
-<div class="dl"><span>${passTxt}</span><a href="https://www.onthesnow.com/${SLUG[r.st]}/skireport">${sn} snow report</a><a href="https://www.google.com/search?q=${qs}">Search for today's conditions</a></div>
-<p class="dim" style="margin:0;font-size:13px">Snapshot from December 12, 2026. The verdict is a rough guide based on new snow, the forecast and terrain open.</p></div></td></tr>`};
+<div class="dl"><span>${passTxt}</span><a href="https://www.onthesnow.com/${SLUG[r.st]}/${r.slug?esc(r.slug)+'/':''}skireport">${r.slug?'Full resort report':sn+' snow report'}</a><a href="https://www.google.com/search?q=${qs}">Search for today's conditions</a></div>
+<p class="dim" style="margin:0;font-size:13px">The verdict is a rough guide based on new snow, the forecast and terrain open.</p></div></td></tr>`};
 const row=r=>{const [sn]=ST[r.st],f=fav.has(key(r)),lbl={O:'Open',C:'Opens '+r.opens,W:'Weekends'}[r.s],c=r.s==='C';
 return `<tr class="${f?'fav':''}"><td><button class="star" data-f="${esc(key(r))}" aria-pressed="${f}" aria-label="${f?'Remove':'Add'} ${esc(r.name)} ${f?'from':'to'} favorites">${f?'★':'☆'}</button></td><td class="name"><button class="nb" data-o="${esc(key(r))}" aria-expanded="${opened.has(key(r))}">${esc(r.name)}</button></td><td class="loc"><a href="https://www.onthesnow.com/${SLUG[r.st]}/skireport" title="Latest ${sn} report">${sn}</a></td><td><span class="pill ${r.s}">${esc(lbl)}</span></td><td>${r.pass?`<span class="ps ${r.pass}">${({E:'Epic',I:'Ikon',B:'Ikon bonus'})[r.pass]}</span>`:'<span class="dim">–</span>'}</td><td class="r num">${r.base?esc(r.base)+'″':'<span class="dim">–</span>'}</td><td class="r num">${r.snow!=null?r.snow+'″':'<span class="dim">–</span>'}</td><td class="r">${c?'<span class="dim">–</span>':meter(r.lo,r.lt)}</td><td class="r">${c?'<span class="dim">–</span>':meter(r.ro,r.rt)}</td></tr>${opened.has(key(r))?detail(r):''}`};
 const ps=document.getElementById('pass'),q=document.getElementById('q'),stat=document.getElementById('status'),fo=document.getElementById('favonly');
@@ -394,6 +197,2243 @@ rg.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;r
 [q,stSel,stat,ps].forEach(el=>el.addEventListener('input',render));
 drawHead();
 drawChips();fillStates();render();
+};
+const FALLBACK={
+ "updated": "2026-12-12T16:00:00Z",
+ "source": "OnTheSnow state and province ski reports",
+ "stale_states": [],
+ "snowpack": {
+  "CO": 31,
+  "UT": 110,
+  "CA": 74,
+  "VT": 80,
+  "WY": 28,
+  "BC": 11
+ },
+ "resorts": [
+  {
+   "name": "Arapahoe Basin",
+   "st": "CO",
+   "pass": "I",
+   "fc": 4,
+   "s": "O",
+   "base": "19",
+   "lo": 4,
+   "lt": 9,
+   "ro": 8,
+   "rt": 147,
+   "snow": 6
+  },
+  {
+   "name": "Aspen Snowmass",
+   "st": "CO",
+   "pass": "I",
+   "fc": 5,
+   "s": "O",
+   "base": "34",
+   "lo": 20,
+   "lt": 41,
+   "ro": 127,
+   "rt": 366,
+   "snow": 8
+  },
+  {
+   "name": "Beaver Creek",
+   "st": "CO",
+   "pass": "E",
+   "fc": 6,
+   "s": "O",
+   "base": "18",
+   "lo": 6,
+   "lt": 25,
+   "ro": 20,
+   "rt": 173,
+   "snow": 10
+  },
+  {
+   "name": "Breckenridge",
+   "st": "CO",
+   "pass": "E",
+   "fc": 5,
+   "s": "O",
+   "base": "18",
+   "lo": 21,
+   "lt": 35,
+   "ro": 13,
+   "rt": 188,
+   "snow": 4
+  },
+  {
+   "name": "Cooper",
+   "st": "CO",
+   "pass": "",
+   "fc": 4,
+   "s": "O",
+   "base": "7-9",
+   "lo": 4,
+   "lt": 5,
+   "ro": 41,
+   "rt": 64,
+   "snow": 4
+  },
+  {
+   "name": "Copper Mountain",
+   "st": "CO",
+   "pass": "I",
+   "fc": 5,
+   "s": "O",
+   "base": "22",
+   "lo": 12,
+   "lt": 24,
+   "ro": 19,
+   "rt": 150,
+   "snow": 6
+  },
+  {
+   "name": "Crested Butte",
+   "st": "CO",
+   "pass": "E",
+   "fc": 3,
+   "s": "O",
+   "base": "29",
+   "lo": 5,
+   "lt": 15,
+   "ro": 17,
+   "rt": 165,
+   "snow": 5
+  },
+  {
+   "name": "Eldora",
+   "st": "CO",
+   "pass": "I",
+   "fc": 2,
+   "s": "O",
+   "base": "20-21",
+   "lo": 7,
+   "lt": 10,
+   "ro": 14,
+   "rt": 63,
+   "snow": 3
+  },
+  {
+   "name": "Granby Ranch",
+   "st": "CO",
+   "pass": "",
+   "fc": 3,
+   "s": "O",
+   "base": "19",
+   "lo": 3,
+   "lt": 6,
+   "ro": 4,
+   "rt": 45,
+   "snow": 2
+  },
+  {
+   "name": "Howelsen Hill",
+   "st": "CO",
+   "pass": "",
+   "fc": 9,
+   "s": "O",
+   "base": "20",
+   "lo": 2,
+   "lt": 4,
+   "ro": 2,
+   "rt": 17,
+   "snow": 3
+  },
+  {
+   "name": "Keystone",
+   "st": "CO",
+   "pass": "E",
+   "fc": 4,
+   "s": "O",
+   "base": "19",
+   "lo": 16,
+   "lt": 21,
+   "ro": 24,
+   "rt": 140,
+   "snow": 8
+  },
+  {
+   "name": "Loveland",
+   "st": "CO",
+   "pass": "",
+   "fc": 6,
+   "s": "O",
+   "base": "18",
+   "lo": 5,
+   "lt": 10,
+   "ro": 5,
+   "rt": 94,
+   "snow": 5
+  },
+  {
+   "name": "Monarch",
+   "st": "CO",
+   "pass": "",
+   "fc": 0.8,
+   "s": "O",
+   "base": "25",
+   "lo": 8,
+   "lt": 9,
+   "ro": 61,
+   "rt": 77,
+   "snow": 2
+  },
+  {
+   "name": "Powderhorn",
+   "st": "CO",
+   "pass": "",
+   "fc": 1,
+   "s": "O",
+   "base": "15",
+   "lo": 1,
+   "lt": 5,
+   "ro": 2,
+   "rt": 54,
+   "snow": null
+  },
+  {
+   "name": "Purgatory",
+   "st": "CO",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "22-26",
+   "lo": 8,
+   "lt": 12,
+   "ro": 83,
+   "rt": 114,
+   "snow": null
+  },
+  {
+   "name": "Steamboat",
+   "st": "CO",
+   "pass": "I",
+   "fc": 10,
+   "s": "O",
+   "base": "20-34",
+   "lo": 12,
+   "lt": 23,
+   "ro": 14,
+   "rt": 184,
+   "snow": 15
+  },
+  {
+   "name": "Telluride",
+   "st": "CO",
+   "pass": "E",
+   "fc": 2,
+   "s": "O",
+   "base": "29",
+   "lo": 6,
+   "lt": 17,
+   "ro": 16,
+   "rt": 149,
+   "snow": 4
+  },
+  {
+   "name": "Vail",
+   "st": "CO",
+   "pass": "E",
+   "fc": 6,
+   "s": "O",
+   "base": "26",
+   "lo": 9,
+   "lt": 33,
+   "ro": 45,
+   "rt": 277,
+   "snow": 13
+  },
+  {
+   "name": "Winter Park",
+   "st": "CO",
+   "pass": "I",
+   "fc": 6,
+   "s": "O",
+   "base": "18",
+   "lo": 9,
+   "lt": 24,
+   "ro": 26,
+   "rt": 171,
+   "snow": 4
+  },
+  {
+   "name": "Wolf Creek",
+   "st": "CO",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "42-50",
+   "lo": 10,
+   "lt": 11,
+   "ro": 144,
+   "rt": 144,
+   "snow": null
+  },
+  {
+   "name": "Echo Mountain",
+   "st": "CO",
+   "pass": "",
+   "fc": 0.5,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Silverton Mountain",
+   "st": "CO",
+   "pass": "",
+   "fc": 1,
+   "s": "C",
+   "opens": "Dec 31"
+  },
+  {
+   "name": "Sunlight Mountain",
+   "st": "CO",
+   "pass": "",
+   "fc": 3,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Alta",
+   "st": "UT",
+   "pass": "I",
+   "fc": 8,
+   "s": "O",
+   "base": "54",
+   "lo": 5,
+   "lt": 8,
+   "ro": 93,
+   "rt": 118,
+   "snow": 7
+  },
+  {
+   "name": "Brian Head",
+   "st": "UT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "29",
+   "lo": 6,
+   "lt": 11,
+   "ro": 55,
+   "rt": 61,
+   "snow": null
+  },
+  {
+   "name": "Brighton",
+   "st": "UT",
+   "pass": "I",
+   "fc": 8,
+   "s": "O",
+   "base": "44",
+   "lo": 7,
+   "lt": 9,
+   "ro": 52,
+   "rt": 67,
+   "snow": 8
+  },
+  {
+   "name": "Deer Valley",
+   "st": "UT",
+   "pass": "I",
+   "fc": 4,
+   "s": "O",
+   "base": "24",
+   "lo": 11,
+   "lt": 32,
+   "ro": 40,
+   "rt": 209,
+   "snow": 5
+  },
+  {
+   "name": "Park City",
+   "st": "UT",
+   "pass": "E",
+   "fc": 4,
+   "s": "O",
+   "base": "32",
+   "lo": 19,
+   "lt": 41,
+   "ro": 64,
+   "rt": 349,
+   "snow": 8
+  },
+  {
+   "name": "Powder Mountain",
+   "st": "UT",
+   "pass": "",
+   "fc": 6,
+   "s": "O",
+   "base": "28",
+   "lo": 2,
+   "lt": 8,
+   "ro": 37,
+   "rt": 152,
+   "snow": 8
+  },
+  {
+   "name": "Snowbasin",
+   "st": "UT",
+   "pass": "I",
+   "fc": 6,
+   "s": "O",
+   "base": "36",
+   "lo": 4,
+   "lt": 13,
+   "ro": 28,
+   "rt": 114,
+   "snow": 8
+  },
+  {
+   "name": "Snowbird",
+   "st": "UT",
+   "pass": "I",
+   "fc": 8,
+   "s": "O",
+   "base": "50",
+   "lo": 7,
+   "lt": 14,
+   "ro": 91,
+   "rt": 149,
+   "snow": 5
+  },
+  {
+   "name": "Solitude",
+   "st": "UT",
+   "pass": "I",
+   "fc": 7,
+   "s": "O",
+   "base": "38",
+   "lo": 6,
+   "lt": 8,
+   "ro": 38,
+   "rt": 82,
+   "snow": 6
+  },
+  {
+   "name": "Sundance",
+   "st": "UT",
+   "pass": "",
+   "fc": 5,
+   "s": "O",
+   "base": "20",
+   "lo": 5,
+   "lt": 10,
+   "ro": 9,
+   "rt": 85,
+   "snow": null
+  },
+  {
+   "name": "Beaver Mountain",
+   "st": "UT",
+   "pass": "",
+   "fc": 8,
+   "s": "C",
+   "opens": "Dec 14"
+  },
+  {
+   "name": "Eagle Point",
+   "st": "UT",
+   "pass": "",
+   "fc": 0.2,
+   "s": "C",
+   "opens": "Dec 17"
+  },
+  {
+   "name": "Nordic Valley",
+   "st": "UT",
+   "pass": "",
+   "fc": 5,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Grand Targhee",
+   "st": "WY",
+   "pass": "",
+   "fc": 18,
+   "s": "O",
+   "base": "44",
+   "lo": 4,
+   "lt": 6,
+   "ro": 59,
+   "rt": 95,
+   "snow": 13
+  },
+  {
+   "name": "Hogadon Basin",
+   "st": "WY",
+   "pass": "",
+   "fc": 0.3,
+   "s": "O",
+   "base": "15",
+   "lo": 1,
+   "lt": 2,
+   "ro": 1,
+   "rt": 28,
+   "snow": null
+  },
+  {
+   "name": "Jackson Hole",
+   "st": "WY",
+   "pass": "I",
+   "fc": 7,
+   "s": "O",
+   "base": "4-43",
+   "lo": 10,
+   "lt": 13,
+   "ro": 62,
+   "rt": 141,
+   "snow": 13
+  },
+  {
+   "name": "Snow King",
+   "st": "WY",
+   "pass": "",
+   "fc": 6,
+   "s": "O",
+   "base": "8",
+   "lo": 2,
+   "lt": 8,
+   "ro": 2,
+   "rt": 41,
+   "snow": null
+  },
+  {
+   "name": "Snowy Range",
+   "st": "WY",
+   "pass": "",
+   "fc": 4,
+   "s": "O",
+   "base": "16-21",
+   "lo": 5,
+   "lt": 5,
+   "ro": 20,
+   "rt": 33,
+   "snow": null
+  },
+  {
+   "name": "White Pine",
+   "st": "WY",
+   "pass": "",
+   "fc": 1,
+   "s": "O",
+   "base": "18",
+   "lo": 2,
+   "lt": 2,
+   "ro": 16,
+   "rt": 27,
+   "snow": null
+  },
+  {
+   "name": "Meadowlark",
+   "st": "WY",
+   "pass": "",
+   "fc": 3,
+   "s": "C",
+   "opens": "Dec 27"
+  },
+  {
+   "name": "Big Sky",
+   "st": "MT",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "29",
+   "lo": null,
+   "lt": 40,
+   "ro": 124,
+   "rt": 320,
+   "snow": 9
+  },
+  {
+   "name": "Blacktail Mountain",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "16",
+   "lo": 2,
+   "lt": 4,
+   "ro": 12,
+   "rt": 27,
+   "snow": 1
+  },
+  {
+   "name": "Bridger Bowl",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "28",
+   "lo": 8,
+   "lt": 11,
+   "ro": null,
+   "rt": 105,
+   "snow": 15
+  },
+  {
+   "name": "Discovery",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "12-15",
+   "lo": 4,
+   "lt": 8,
+   "ro": 15,
+   "rt": 74,
+   "snow": 4
+  },
+  {
+   "name": "Great Divide",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "6-12",
+   "lo": 3,
+   "lt": 6,
+   "ro": 7,
+   "rt": 127,
+   "snow": 3
+  },
+  {
+   "name": "Lost Trail Powder Mtn",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "16-25",
+   "lo": 2,
+   "lt": 5,
+   "ro": 21,
+   "rt": 69,
+   "snow": 8
+  },
+  {
+   "name": "Montana Snowbowl",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "6-28",
+   "lo": 1,
+   "lt": 5,
+   "ro": 8,
+   "rt": 37,
+   "snow": 2
+  },
+  {
+   "name": "Red Lodge Mountain",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "9",
+   "lo": 4,
+   "lt": 7,
+   "ro": 9,
+   "rt": 70,
+   "snow": 2
+  },
+  {
+   "name": "Whitefish Mountain",
+   "st": "MT",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "1-36",
+   "lo": 7,
+   "lt": 14,
+   "ro": 20,
+   "rt": 111,
+   "snow": 2
+  },
+  {
+   "name": "Maverick Mountain",
+   "st": "MT",
+   "pass": "",
+   "fc": 6,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Showdown Montana",
+   "st": "MT",
+   "pass": "",
+   "fc": 12,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Bogus Basin",
+   "st": "ID",
+   "pass": "",
+   "fc": 5,
+   "s": "O",
+   "base": "12-13",
+   "lo": 5,
+   "lt": 10,
+   "ro": null,
+   "rt": 92,
+   "snow": 1
+  },
+  {
+   "name": "Brundage Mountain",
+   "st": "ID",
+   "pass": "",
+   "fc": 13,
+   "s": "O",
+   "base": "25-34",
+   "lo": 4,
+   "lt": 6,
+   "ro": 32,
+   "rt": 69,
+   "snow": 8
+  },
+  {
+   "name": "Lookout Pass",
+   "st": "ID",
+   "pass": "",
+   "fc": 9,
+   "s": "O",
+   "base": "5-18",
+   "lo": 2,
+   "lt": 5,
+   "ro": 18,
+   "rt": 59,
+   "snow": 15
+  },
+  {
+   "name": "Pomerelle",
+   "st": "ID",
+   "pass": "",
+   "fc": 2,
+   "s": "O",
+   "base": "25",
+   "lo": 2,
+   "lt": 3,
+   "ro": 13,
+   "rt": 32,
+   "snow": 2
+  },
+  {
+   "name": "Schweitzer",
+   "st": "ID",
+   "pass": "I",
+   "fc": 6,
+   "s": "O",
+   "base": "10-30",
+   "lo": 3,
+   "lt": 10,
+   "ro": 11,
+   "rt": 92,
+   "snow": null
+  },
+  {
+   "name": "Silver Mountain",
+   "st": "ID",
+   "pass": "",
+   "fc": 11,
+   "s": "O",
+   "base": "15",
+   "lo": 2,
+   "lt": 7,
+   "ro": 1,
+   "rt": 81,
+   "snow": 4
+  },
+  {
+   "name": "Sun Valley",
+   "st": "ID",
+   "pass": "I",
+   "fc": 0.2,
+   "s": "O",
+   "base": "28",
+   "lo": 9,
+   "lt": 17,
+   "ro": 20,
+   "rt": 124,
+   "snow": 1
+  },
+  {
+   "name": "Tamarack",
+   "st": "ID",
+   "pass": "B",
+   "fc": 7,
+   "s": "O",
+   "base": "12-28",
+   "lo": null,
+   "lt": 7,
+   "ro": 21,
+   "rt": 59,
+   "snow": 10
+  },
+  {
+   "name": "Pebble Creek",
+   "st": "ID",
+   "pass": "",
+   "fc": 6,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Soldier Mountain",
+   "st": "ID",
+   "pass": "",
+   "fc": 0.3,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Angel Fire",
+   "st": "NM",
+   "pass": "",
+   "fc": 3,
+   "s": "O",
+   "base": "9",
+   "lo": 5,
+   "lt": 8,
+   "ro": 8,
+   "rt": 95,
+   "snow": null
+  },
+  {
+   "name": "Pajarito",
+   "st": "NM",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "12",
+   "lo": 2,
+   "lt": 6,
+   "ro": 4,
+   "rt": 53,
+   "snow": null
+  },
+  {
+   "name": "Red River",
+   "st": "NM",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "10-16",
+   "lo": 4,
+   "lt": 7,
+   "ro": 11,
+   "rt": 64,
+   "snow": null
+  },
+  {
+   "name": "Sandia Peak",
+   "st": "NM",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "8",
+   "lo": 1,
+   "lt": 4,
+   "ro": null,
+   "rt": 35,
+   "snow": null
+  },
+  {
+   "name": "Sipapu",
+   "st": "NM",
+   "pass": "",
+   "fc": 0.7,
+   "s": "O",
+   "base": "12-16",
+   "lo": 4,
+   "lt": 6,
+   "ro": 7,
+   "rt": 45,
+   "snow": null
+  },
+  {
+   "name": "Ski Apache",
+   "st": "NM",
+   "pass": "",
+   "fc": 0.3,
+   "s": "O",
+   "base": "11",
+   "lo": 4,
+   "lt": 11,
+   "ro": 34,
+   "rt": 55,
+   "snow": null
+  },
+  {
+   "name": "Ski Santa Fe",
+   "st": "NM",
+   "pass": "",
+   "fc": 1,
+   "s": "O",
+   "base": "20",
+   "lo": 5,
+   "lt": 7,
+   "ro": 32,
+   "rt": 87,
+   "snow": null
+  },
+  {
+   "name": "Taos Ski Valley",
+   "st": "NM",
+   "pass": "I",
+   "fc": 0.1,
+   "s": "O",
+   "base": "27",
+   "lo": 5,
+   "lt": 13,
+   "ro": 19,
+   "rt": 113,
+   "snow": null
+  },
+  {
+   "name": "Enchanted Forest",
+   "st": "NM",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Bear Mountain",
+   "st": "CA",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "12-18",
+   "lo": null,
+   "lt": 7,
+   "ro": 10,
+   "rt": 26,
+   "snow": null
+  },
+  {
+   "name": "Bear Valley",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "24-48",
+   "lo": 7,
+   "lt": 10,
+   "ro": null,
+   "rt": 103,
+   "snow": null
+  },
+  {
+   "name": "Boreal",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "24",
+   "lo": 4,
+   "lt": 13,
+   "ro": 32,
+   "rt": 34,
+   "snow": null
+  },
+  {
+   "name": "Dodge Ridge",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "53",
+   "lo": 6,
+   "lt": 11,
+   "ro": 65,
+   "rt": 71,
+   "snow": null
+  },
+  {
+   "name": "Donner Ski Ranch",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "9-10",
+   "lo": 5,
+   "lt": 8,
+   "ro": 40,
+   "rt": 52,
+   "snow": null
+  },
+  {
+   "name": "Heavenly",
+   "st": "CA",
+   "pass": "E",
+   "fc": null,
+   "s": "O",
+   "base": "14-20",
+   "lo": 16,
+   "lt": 27,
+   "ro": 30,
+   "rt": 111,
+   "snow": null
+  },
+  {
+   "name": "Homewood",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "14-39",
+   "lo": 2,
+   "lt": 7,
+   "ro": 7,
+   "rt": 67,
+   "snow": null
+  },
+  {
+   "name": "Kirkwood",
+   "st": "CA",
+   "pass": "E",
+   "fc": null,
+   "s": "O",
+   "base": "26-40",
+   "lo": 9,
+   "lt": 13,
+   "ro": 51,
+   "rt": 84,
+   "snow": null
+  },
+  {
+   "name": "Mammoth Mountain",
+   "st": "CA",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "30-44",
+   "lo": 22,
+   "lt": 25,
+   "ro": 171,
+   "rt": 180,
+   "snow": null
+  },
+  {
+   "name": "Mountain High",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "18-26",
+   "lo": 2,
+   "lt": 14,
+   "ro": 8,
+   "rt": 59,
+   "snow": null
+  },
+  {
+   "name": "Mt. Baldy",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "15",
+   "lo": 1,
+   "lt": 4,
+   "ro": 3,
+   "rt": 26,
+   "snow": null
+  },
+  {
+   "name": "Northstar",
+   "st": "CA",
+   "pass": "E",
+   "fc": null,
+   "s": "O",
+   "base": "34",
+   "lo": 10,
+   "lt": 20,
+   "ro": 68,
+   "rt": 100,
+   "snow": null
+  },
+  {
+   "name": "Palisades Tahoe",
+   "st": "CA",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "20-32",
+   "lo": 17,
+   "lt": 39,
+   "ro": 118,
+   "rt": 296,
+   "snow": null
+  },
+  {
+   "name": "Sierra-at-Tahoe",
+   "st": "CA",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "17-27",
+   "lo": 5,
+   "lt": 14,
+   "ro": 27,
+   "rt": 49,
+   "snow": null
+  },
+  {
+   "name": "China Peak",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "30",
+   "lo": 5,
+   "lt": 11,
+   "ro": 15,
+   "rt": 54,
+   "snow": null
+  },
+  {
+   "name": "Snow Summit",
+   "st": "CA",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "12-18",
+   "lo": null,
+   "lt": 10,
+   "ro": 8,
+   "rt": 33,
+   "snow": null
+  },
+  {
+   "name": "Snow Valley",
+   "st": "CA",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "12-18",
+   "lo": null,
+   "lt": 9,
+   "ro": 4,
+   "rt": 32,
+   "snow": null
+  },
+  {
+   "name": "Soda Springs",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "32",
+   "lo": 5,
+   "lt": 6,
+   "ro": 5,
+   "rt": 19,
+   "snow": 2
+  },
+  {
+   "name": "Sugar Bowl",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "31-40",
+   "lo": 7,
+   "lt": 12,
+   "ro": 94,
+   "rt": 105,
+   "snow": null
+  },
+  {
+   "name": "Tahoe Donner",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "24",
+   "lo": 3,
+   "lt": 5,
+   "ro": 2,
+   "rt": 17,
+   "snow": 1
+  },
+  {
+   "name": "June Mountain",
+   "st": "CA",
+   "pass": "I",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Mt. Shasta Ski Park",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Yosemite Ski Area",
+   "st": "CA",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 26"
+  },
+  {
+   "name": "49 Degrees North",
+   "st": "WA",
+   "pass": "",
+   "fc": 5,
+   "s": "O",
+   "base": "16",
+   "lo": 2,
+   "lt": 7,
+   "ro": 3,
+   "rt": 90,
+   "snow": 2
+  },
+  {
+   "name": "Crystal Mountain",
+   "st": "WA",
+   "pass": "I",
+   "fc": 9,
+   "s": "O",
+   "base": "18-36",
+   "lo": 6,
+   "lt": 11,
+   "ro": 33,
+   "rt": 85,
+   "snow": 15
+  },
+  {
+   "name": "Mission Ridge",
+   "st": "WA",
+   "pass": "",
+   "fc": 3,
+   "s": "O",
+   "base": "12-20",
+   "lo": 5,
+   "lt": 7,
+   "ro": 23,
+   "rt": 55,
+   "snow": 3
+  },
+  {
+   "name": "Alpental",
+   "st": "WA",
+   "pass": "",
+   "fc": 12,
+   "s": "C",
+   "opens": "Dec 26"
+  },
+  {
+   "name": "Bluewood",
+   "st": "WA",
+   "pass": "",
+   "fc": 14,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mt. Baker",
+   "st": "WA",
+   "pass": "",
+   "fc": 18,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mt. Spokane",
+   "st": "WA",
+   "pass": "",
+   "fc": 8,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Stevens Pass",
+   "st": "WA",
+   "pass": "E",
+   "fc": 19,
+   "s": "C",
+   "opens": "Dec 13"
+  },
+  {
+   "name": "Summit at Snoqualmie",
+   "st": "WA",
+   "pass": "I",
+   "fc": 4,
+   "s": "C",
+   "opens": "Dec 26"
+  },
+  {
+   "name": "White Pass",
+   "st": "WA",
+   "pass": "",
+   "fc": 24,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mt. Hood Meadows",
+   "st": "OR",
+   "pass": "",
+   "fc": 13,
+   "s": "O",
+   "base": "21",
+   "lo": 3,
+   "lt": 12,
+   "ro": 10,
+   "rt": 87,
+   "snow": 22
+  },
+  {
+   "name": "Anthony Lakes",
+   "st": "OR",
+   "pass": "",
+   "fc": 16,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Hoodoo",
+   "st": "OR",
+   "pass": "",
+   "fc": 7,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mt. Ashland",
+   "st": "OR",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mt. Bachelor",
+   "st": "OR",
+   "pass": "I",
+   "fc": 10,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Mt. Hood Skibowl",
+   "st": "OR",
+   "pass": "",
+   "fc": 3,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Timberline Lodge",
+   "st": "OR",
+   "pass": "",
+   "fc": 16,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Willamette Pass",
+   "st": "OR",
+   "pass": "",
+   "fc": 3,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Bolton Valley",
+   "st": "VT",
+   "pass": "",
+   "fc": 0.1,
+   "s": "O",
+   "base": "5-10",
+   "lo": 2,
+   "lt": 6,
+   "ro": 2,
+   "rt": 71,
+   "snow": 1
+  },
+  {
+   "name": "Jay Peak",
+   "st": "VT",
+   "pass": "",
+   "fc": 0.3,
+   "s": "O",
+   "base": "12-36",
+   "lo": 2,
+   "lt": 9,
+   "ro": 6,
+   "rt": 82,
+   "snow": 3
+  },
+  {
+   "name": "Killington",
+   "st": "VT",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "12-24",
+   "lo": 7,
+   "lt": 20,
+   "ro": 20,
+   "rt": 155,
+   "snow": null
+  },
+  {
+   "name": "Okemo",
+   "st": "VT",
+   "pass": "E",
+   "fc": null,
+   "s": "O",
+   "base": "10-15",
+   "lo": 3,
+   "lt": 21,
+   "ro": 12,
+   "rt": 121,
+   "snow": null
+  },
+  {
+   "name": "Pico Mountain",
+   "st": "VT",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "",
+   "lo": 1,
+   "lt": 6,
+   "ro": 2,
+   "rt": 57,
+   "snow": null
+  },
+  {
+   "name": "Smugglers' Notch",
+   "st": "VT",
+   "pass": "",
+   "fc": 0.1,
+   "s": "O",
+   "base": "12-28",
+   "lo": 1,
+   "lt": 8,
+   "ro": 2,
+   "rt": 78,
+   "snow": null
+  },
+  {
+   "name": "Stowe",
+   "st": "VT",
+   "pass": "E",
+   "fc": 0.2,
+   "s": "O",
+   "base": "8-20",
+   "lo": 4,
+   "lt": 12,
+   "ro": 12,
+   "rt": 126,
+   "snow": 3
+  },
+  {
+   "name": "Stratton",
+   "st": "VT",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "10",
+   "lo": 4,
+   "lt": 14,
+   "ro": 12,
+   "rt": 99,
+   "snow": null
+  },
+  {
+   "name": "Sugarbush",
+   "st": "VT",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "6-18",
+   "lo": 2,
+   "lt": 16,
+   "ro": 4,
+   "rt": 111,
+   "snow": 2
+  },
+  {
+   "name": "Bromley",
+   "st": "VT",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Burke Mountain",
+   "st": "VT",
+   "pass": "",
+   "fc": 0,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Mad River Glen",
+   "st": "VT",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Magic Mountain",
+   "st": "VT",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mount Snow",
+   "st": "VT",
+   "pass": "E",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Black Mountain",
+   "st": "NH",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "18-48",
+   "lo": 2,
+   "lt": 5,
+   "ro": 5,
+   "rt": 68,
+   "snow": null
+  },
+  {
+   "name": "Bretton Woods",
+   "st": "NH",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "18-24",
+   "lo": 3,
+   "lt": 8,
+   "ro": 3,
+   "rt": 100,
+   "snow": null
+  },
+  {
+   "name": "Cannon Mountain",
+   "st": "NH",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "5-12",
+   "lo": 2,
+   "lt": 9,
+   "ro": 7,
+   "rt": 98,
+   "snow": null
+  },
+  {
+   "name": "Loon Mountain",
+   "st": "NH",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "12-18",
+   "lo": 4,
+   "lt": 14,
+   "ro": 14,
+   "rt": 73,
+   "snow": null
+  },
+  {
+   "name": "Ragged Mountain",
+   "st": "NH",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "12-42",
+   "lo": 1,
+   "lt": 5,
+   "ro": 5,
+   "rt": 57,
+   "snow": null
+  },
+  {
+   "name": "Waterville Valley",
+   "st": "NH",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "30-35",
+   "lo": 3,
+   "lt": 10,
+   "ro": 15,
+   "rt": 62,
+   "snow": null
+  },
+  {
+   "name": "Wildcat Mountain",
+   "st": "NH",
+   "pass": "E",
+   "fc": null,
+   "s": "O",
+   "base": "14",
+   "lo": 1,
+   "lt": 5,
+   "ro": 3,
+   "rt": 48,
+   "snow": null
+  },
+  {
+   "name": "Cranmore",
+   "st": "NH",
+   "pass": "B",
+   "fc": null,
+   "s": "W",
+   "base": "6-12",
+   "lo": 0,
+   "lt": 8,
+   "ro": 0,
+   "rt": 60,
+   "snow": null
+  },
+  {
+   "name": "Attitash",
+   "st": "NH",
+   "pass": "E",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Gunstock",
+   "st": "NH",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mount Sunapee",
+   "st": "NH",
+   "pass": "E",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Pats Peak",
+   "st": "NH",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Saddleback",
+   "st": "ME",
+   "pass": "",
+   "fc": 0,
+   "s": "O",
+   "base": "15",
+   "lo": 2,
+   "lt": 6,
+   "ro": 3,
+   "rt": 68,
+   "snow": 1
+  },
+  {
+   "name": "Sugarloaf",
+   "st": "ME",
+   "pass": "I",
+   "fc": 0,
+   "s": "O",
+   "base": "10-24",
+   "lo": 4,
+   "lt": 15,
+   "ro": 6,
+   "rt": 176,
+   "snow": null
+  },
+  {
+   "name": "Sunday River",
+   "st": "ME",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "12-18",
+   "lo": 6,
+   "lt": 19,
+   "ro": 21,
+   "rt": 140,
+   "snow": null
+  },
+  {
+   "name": "Pleasant Mountain",
+   "st": "ME",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mt. Abram",
+   "st": "ME",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Camden Snow Bowl",
+   "st": "ME",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Whiteface",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "10-30",
+   "lo": 3,
+   "lt": 11,
+   "ro": 10,
+   "rt": 97,
+   "snow": 1
+  },
+  {
+   "name": "Gore Mountain",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "6-12",
+   "lo": null,
+   "lt": 14,
+   "ro": 6,
+   "rt": 108,
+   "snow": null
+  },
+  {
+   "name": "Belleayre",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "O",
+   "base": "6-24",
+   "lo": 3,
+   "lt": 8,
+   "ro": 7,
+   "rt": 62,
+   "snow": null
+  },
+  {
+   "name": "Hunter Mountain",
+   "st": "NY",
+   "pass": "E",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Windham",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Holiday Valley",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Greek Peak",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Bristol Mountain",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 26"
+  },
+  {
+   "name": "West Mountain",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Plattekill",
+   "st": "NY",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Whistler Blackcomb",
+   "st": "BC",
+   "pass": "E",
+   "fc": 18,
+   "s": "O",
+   "base": "52",
+   "lo": 12,
+   "lt": 26,
+   "ro": 84,
+   "rt": 295,
+   "snow": 5
+  },
+  {
+   "name": "Revelstoke",
+   "st": "BC",
+   "pass": "I",
+   "fc": 3,
+   "s": "O",
+   "base": "42",
+   "lo": 4,
+   "lt": 5,
+   "ro": 20,
+   "rt": 42,
+   "snow": 15
+  },
+  {
+   "name": "Big White",
+   "st": "BC",
+   "pass": "",
+   "fc": 10,
+   "s": "O",
+   "base": "32",
+   "lo": 5,
+   "lt": 16,
+   "ro": 9,
+   "rt": 119,
+   "snow": 2
+  },
+  {
+   "name": "Sun Peaks",
+   "st": "BC",
+   "pass": "I",
+   "fc": 2,
+   "s": "O",
+   "base": "31",
+   "lo": 8,
+   "lt": 13,
+   "ro": 35,
+   "rt": 144,
+   "snow": 7
+  },
+  {
+   "name": "SilverStar",
+   "st": "BC",
+   "pass": "I",
+   "fc": 6,
+   "s": "O",
+   "base": "29",
+   "lo": 2,
+   "lt": 10,
+   "ro": 12,
+   "rt": 133,
+   "snow": 7
+  },
+  {
+   "name": "Whitewater",
+   "st": "BC",
+   "pass": "",
+   "fc": 8,
+   "s": "O",
+   "base": "40",
+   "lo": 4,
+   "lt": 5,
+   "ro": null,
+   "rt": 105,
+   "snow": 9
+  },
+  {
+   "name": "Panorama",
+   "st": "BC",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "4-17",
+   "lo": 9,
+   "lt": 11,
+   "ro": 15,
+   "rt": 144,
+   "snow": 3
+  },
+  {
+   "name": "Powder King",
+   "st": "BC",
+   "pass": "",
+   "fc": 7,
+   "s": "O",
+   "base": "26-63",
+   "lo": 2,
+   "lt": 3,
+   "ro": 28,
+   "rt": 38,
+   "snow": 16
+  },
+  {
+   "name": "Hudson Bay Mountain",
+   "st": "BC",
+   "pass": "",
+   "fc": 15,
+   "s": "O",
+   "base": "42",
+   "lo": 4,
+   "lt": 4,
+   "ro": 25,
+   "rt": 41,
+   "snow": null
+  },
+  {
+   "name": "Mt Washington",
+   "st": "BC",
+   "pass": "",
+   "fc": 6,
+   "s": "O",
+   "base": "14",
+   "lo": 7,
+   "lt": 10,
+   "ro": 5,
+   "rt": 84,
+   "snow": null
+  },
+  {
+   "name": "Baldy Mountain",
+   "st": "BC",
+   "pass": "",
+   "fc": 10,
+   "s": "O",
+   "base": "21",
+   "lo": 2,
+   "lt": 4,
+   "ro": 10,
+   "rt": 40,
+   "snow": 3
+  },
+  {
+   "name": "Fernie",
+   "st": "BC",
+   "pass": "E",
+   "fc": 0.8,
+   "s": "C",
+   "opens": "Dec 14"
+  },
+  {
+   "name": "Red Mountain",
+   "st": "BC",
+   "pass": "I",
+   "fc": 6,
+   "s": "C",
+   "opens": "Dec 14"
+  },
+  {
+   "name": "Apex Mountain",
+   "st": "BC",
+   "pass": "",
+   "fc": 9,
+   "s": "C",
+   "opens": "Dec 16"
+  },
+  {
+   "name": "Kicking Horse",
+   "st": "BC",
+   "pass": "E",
+   "fc": 0.2,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Kimberley",
+   "st": "BC",
+   "pass": "E",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Cypress Mountain",
+   "st": "BC",
+   "pass": "I",
+   "fc": 16,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Grouse Mountain",
+   "st": "BC",
+   "pass": "B",
+   "fc": 16,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Sasquatch Mountain",
+   "st": "BC",
+   "pass": "",
+   "fc": 10,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Mt Seymour",
+   "st": "BC",
+   "pass": "",
+   "fc": 20,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Manning Park",
+   "st": "BC",
+   "pass": "",
+   "fc": 12,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Banff Sunshine",
+   "st": "AB",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "41",
+   "lo": 7,
+   "lt": 12,
+   "ro": 47,
+   "rt": 140,
+   "snow": 16
+  },
+  {
+   "name": "Lake Louise",
+   "st": "AB",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "38",
+   "lo": 9,
+   "lt": 13,
+   "ro": 16,
+   "rt": 171,
+   "snow": 24
+  },
+  {
+   "name": "Marmot Basin",
+   "st": "AB",
+   "pass": "",
+   "fc": 2,
+   "s": "O",
+   "base": "25",
+   "lo": 4,
+   "lt": 7,
+   "ro": 33,
+   "rt": 91,
+   "snow": 15
+  },
+  {
+   "name": "Mt. Norquay",
+   "st": "AB",
+   "pass": "I",
+   "fc": null,
+   "s": "O",
+   "base": "12-14",
+   "lo": 4,
+   "lt": 7,
+   "ro": 10,
+   "rt": 60,
+   "snow": 3
+  },
+  {
+   "name": "Nakiska",
+   "st": "AB",
+   "pass": "E",
+   "fc": null,
+   "s": "O",
+   "base": "16-23",
+   "lo": 3,
+   "lt": 6,
+   "ro": 8,
+   "rt": 75,
+   "snow": 10
+  },
+  {
+   "name": "Castle Mountain",
+   "st": "AB",
+   "pass": "",
+   "fc": 1,
+   "s": "O",
+   "base": "15",
+   "lo": 3,
+   "lt": 7,
+   "ro": null,
+   "rt": 117,
+   "snow": 4
+  },
+  {
+   "name": "WinSport",
+   "st": "AB",
+   "pass": "",
+   "fc": null,
+   "s": "C",
+   "opens": "Dec 18"
+  },
+  {
+   "name": "Tremblant",
+   "st": "QC",
+   "pass": "I",
+   "fc": 1,
+   "s": "O",
+   "base": "",
+   "lo": 7,
+   "lt": 14,
+   "ro": 4,
+   "rt": 102,
+   "snow": null
+  },
+  {
+   "name": "Le Massif de Charlevoix",
+   "st": "QC",
+   "pass": "I",
+   "fc": 0.5,
+   "s": "O",
+   "base": "8-10",
+   "lo": 2,
+   "lt": 8,
+   "ro": 6,
+   "rt": 53,
+   "snow": 2
+  },
+  {
+   "name": "Mont Saint-Sauveur",
+   "st": "QC",
+   "pass": "",
+   "fc": 0.2,
+   "s": "O",
+   "base": "6",
+   "lo": 2,
+   "lt": 9,
+   "ro": 2,
+   "rt": 42,
+   "snow": 2
+  },
+  {
+   "name": "Mont Blanc",
+   "st": "QC",
+   "pass": "",
+   "fc": 0.3,
+   "s": "O",
+   "base": "8",
+   "lo": 3,
+   "lt": 7,
+   "ro": 4,
+   "rt": 42,
+   "snow": null
+  },
+  {
+   "name": "Mont Orford",
+   "st": "QC",
+   "pass": "",
+   "fc": 0,
+   "s": "O",
+   "base": "3",
+   "lo": 3,
+   "lt": 7,
+   "ro": 2,
+   "rt": 43,
+   "snow": null
+  },
+  {
+   "name": "Stoneham",
+   "st": "QC",
+   "pass": "E",
+   "fc": 2,
+   "s": "O",
+   "base": "1",
+   "lo": 3,
+   "lt": 6,
+   "ro": null,
+   "rt": 43,
+   "snow": null
+  },
+  {
+   "name": "Bromont",
+   "st": "QC",
+   "pass": "",
+   "fc": 0,
+   "s": "O",
+   "base": "",
+   "lo": 1,
+   "lt": 11,
+   "ro": 1,
+   "rt": 125,
+   "snow": null
+  },
+  {
+   "name": "Mont Sainte-Anne",
+   "st": "QC",
+   "pass": "E",
+   "fc": 1,
+   "s": "C",
+   "opens": "Dec 17"
+  },
+  {
+   "name": "Mont Sutton",
+   "st": "QC",
+   "pass": "",
+   "fc": 0,
+   "s": "C",
+   "opens": "Dec 19"
+  },
+  {
+   "name": "Owl's Head",
+   "st": "QC",
+   "pass": "",
+   "fc": 0,
+   "s": "C",
+   "opens": "Dec 12"
+  },
+  {
+   "name": "Massif du Sud",
+   "st": "QC",
+   "pass": "",
+   "fc": 0.8,
+   "s": "C",
+   "opens": "Dec 19"
+  }
+ ]
+};
+fetch('data/resorts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>start(d)).catch(()=>start(FALLBACK));
 }
 </script>
 </body>
