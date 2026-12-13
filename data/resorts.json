@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T21:42:25Z",
+ "updated": "2026-12-13T21:49:02Z",
  "source": "OnTheSnow state and province ski reports",
  "stale_states": [],
  "snowpack": {
@@ -17,7 +17,7 @@
   "ME": 105,
   "NY": 97,
   "BC": 11,
-  "AB": 55,
+  "AB": 53,
   "QC": 2
  },
  "resorts": [
