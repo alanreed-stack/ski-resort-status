@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ski resort status</title>
+<meta name="claude:search" content="A ski conditions board for North American resorts. Search and filter nearly 200 ski areas in the US and Canada by region, state or province and open status or Epic and Ikon pass, and sort by base depth, recent snowfall or how much terrain is open. It looks like a snow report table with sortable columns, lift and run bars, a star to save favorite resorts, and a details panel for each resort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fb,#0b1622);--card:light-dark(#fff,#13212f);--ink:light-dark(#0e1b28,#e8f0f6);--mute:light-dark(#566676,#9fb1c1);--line:light-dark(#dbe4ec,#24364a);--sky:#1565c0;--deep:light-dark(#0f3d6e,#0a2a4c);--green:#1f8a4c;--red:#c62828;--amber:#b26a00;--track:light-dark(#e6edf3,#1d2e40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
+a{color:var(--sky)}
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero{max-width:1240px;margin:0 auto;padding:28px 20px 0;position:relative;z-index:1}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{margin:0;color:#cfe0f0;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0;padding-bottom:120px}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}
+.stat .num{font-size:34px;font-weight:700;line-height:1}
+.stat span{display:block;font-size:14px;color:#cfe0f0}
+.stat b{font-weight:600;color:#fff}
+svg.mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;display:block}
+main{max-width:1240px;margin:0 auto;padding:0 20px 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 12px}
+input{flex:1 1 220px}
+.chips{margin-top:8px}
+.chip{font:600 15px Barlow,sans-serif;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.fv[aria-pressed=true]{background:#f5a623;border-color:#f5a623;color:#1a1200}
+.chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #64b5f6;outline-offset:2px}
+.count{color:var(--mute);font-size:15px;margin:12px 0 4px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:15px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--track)}
+tr.fav{background:light-dark(#fff8e1,#2a2410)}
+th{font:700 14px Barlow,sans-serif;color:var(--mute);background:var(--card)}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+th button:focus-visible{outline:3px solid #64b5f6}
+th[aria-sort] button{color:var(--ink)}
+td.r,th.r{text-align:right}
+td.name{font-weight:600;white-space:normal;min-width:170px}
+td.name a{font-weight:400;font-size:13px;margin-left:6px}
+.loc{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.star{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;font-size:22px;color:var(--line);border-radius:50%}
+.star[aria-pressed=true]{color:#f5a623}
+.star:focus-visible{outline:3px solid #64b5f6}
+.pill{font:700 13px Barlow,sans-serif;padding:2px 9px;border-radius:12px;color:#fff;white-space:nowrap}
+.O{background:var(--green)}.C{background:var(--red)}.W{background:var(--amber)}
+.m{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.m .t{display:block;width:54px;height:7px;background:var(--track);border-radius:4px;overflow:hidden}
+.m .f{display:block;height:100%;background:var(--sky)}
+.dim{color:var(--mute)}
+.nb{all:unset;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.nb::before{content:'▸';color:var(--mute);font-size:13px;transition:transform .15s}
+.nb[aria-expanded=true]::before{transform:rotate(90deg)}
+.nb:hover{color:var(--sky)}.nb:focus-visible{outline:3px solid #64b5f6}
+tr.det>td{white-space:normal;background:light-dark(#eef4fa,#0f1c29);padding:16px 18px 18px}
+tr.det:hover{background:none}
+.dp{display:grid;gap:14px;max-width:1100px}
+.dp h3{font:700 24px 'Barlow Condensed',sans-serif;margin:0}
+.dp .lead{margin:0;font-size:16px;max-width:75ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.tile b{display:block;font:700 26px 'Barlow Condensed',sans-serif;color:var(--ink);line-height:1.1}
+.verdict{display:inline-block;font-weight:700;padding:3px 10px;border-radius:6px;background:var(--sky);color:#fff;font-size:14px}
+.dl{display:flex;flex-wrap:wrap;gap:16px;font-size:15px}
+.bigbar{height:12px;background:var(--track);border-radius:6px;overflow:hidden;margin-top:6px;display:block}
+.bigbar span{display:block;height:100%;background:var(--sky)}
+@media(prefers-reduced-motion:reduce){.nb::before{transition:none}}
+.ps{font:700 13px Barlow,sans-serif;padding:2px 9px;border-radius:6px;border:1.5px solid}
+.ps.E{color:light-dark(#0b4a8f,#8ec5ff);border-color:currentColor}
+.ps.I,.ps.B{color:light-dark(#111,#fff);border-color:currentColor}
+.ps.B{border-style:dashed}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:14px;color:var(--mute)}
+footer p{max-width:80ch}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:110px}svg.mtn{height:130px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<h1>Ski resort status</h1>
+<p class="sub">Where you can ski right now across the US and Canada: what's open, how deep the base is and who got fresh snow. Snapshot of resort reports from <b>Saturday, December 12, 2026</b>.</p>
+<div class="stats" id="stats"></div>
+</div>
+<svg class="mtn" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 190 L0 120 L120 60 L200 105 L300 25 L390 95 L470 55 L560 120 L660 40 L760 110 L850 70 L960 130 L1060 50 L1140 100 L1200 80 L1200 190Z" fill="#2a5d8f" opacity=".55"/>
+<path d="M300 25 L270 48 L290 45 L305 55 L320 42 L335 50Z M660 40 L630 65 L650 60 L665 70 L680 58 L695 66Z M1060 50 L1035 72 L1055 68 L1068 76 L1082 66 L1092 70Z" fill="#fff" opacity=".8"/>
+<path d="M0 190 L0 150 L90 115 L180 145 L280 90 L380 150 L480 105 L590 160 L700 100 L820 155 L930 110 L1040 160 L1130 125 L1200 140 L1200 190Z" fill="var(--bg)"/>
+<path d="M280 90 L255 110 L272 107 L284 116 L296 106 L308 112Z M700 100 L676 120 L694 116 L706 124 L718 114 L730 118Z" fill="var(--bg)" opacity=".5"/>
+</svg>
+</header>
+<main>
+<div class="bar">
+<div class="row">
+<input id="q" type="search" placeholder="Search a resort, state or province" aria-label="Search resorts">
+<select id="st" aria-label="State or province"></select>
+<select id="pass" aria-label="Ski pass"><option value="">Any pass</option><option value="E">Epic Pass</option><option value="I">Ikon Pass</option><option value="N">Neither</option></select>
+<select id="status" aria-label="Status"><option value="">Open and closed</option><option value="O">Open now</option><option value="C">Not open yet</option></select>
+</div>
+<div class="row chips"><span class="row" id="regions"></span><button class="chip fv" id="favonly" aria-pressed="false">★ Favorites only</button></div>
+</div>
+<p class="count" id="count"></p>
+<div class="tw"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="dim" style="font-size:14px">Click a resort name for its full conditions. Tap ☆ to save a favorite. Favorites stay pinned to the top and are saved in this browser, so they stay between visits on this device.</p>
+<footer>
+<p><b>About this data.</b> Figures come from each resort's daily report as aggregated by <a href="https://www.onthesnow.com/north-america/skireport">OnTheSnow</a>, collected on December 12, 2026. They are a snapshot and do not update on their own. Resort numbers change through the day, so check the resort before you drive up. Recent snowfall is the reported total for the past 3 days; a dash means the resort didn't report it. Base depth shows a range (base to summit) where the resort gives one. Opening dates for closed resorts are the resorts' projected dates and can slip.</p>
+<p><b>Passes.</b> Epic and Ikon columns follow the 2026-27 North American partner lists (including Telluride and the Resorts of the Canadian Rockies on Epic, and Ski Big 3 on Ikon). "Ikon bonus" mountains give 2 days on the full Ikon Pass only. Day limits and blackouts vary by pass tier, so check the pass site before you go.</p>
+<p>Each resort links to its state or province snow report for the latest numbers.</p>
+</footer>
+</main>
+<script>
+{
+const RAW=`Arapahoe Basin|CO|O|19|4|9|8|147|6|
+Aspen Snowmass|CO|O|34|20|41|127|366|8|
+Beaver Creek|CO|O|18|6|25|20|173|10|
+Breckenridge|CO|O|18|21|35|13|188|4|
+Cooper|CO|O|7-9|4|5|41|64|4|
+Copper Mountain|CO|O|22|12|24|19|150|6|
+Crested Butte|CO|O|29|5|15|17|165|5|
+Eldora|CO|O|20-21|7|10|14|63|3|
+Granby Ranch|CO|O|19|3|6|4|45|2|
+Howelsen Hill|CO|O|20|2|4|2|17|3|
+Keystone|CO|O|19|16|21|24|140|8|
+Loveland|CO|O|18|5|10|5|94|5|
+Monarch|CO|O|25|8|9|61|77|2|
+Powderhorn|CO|O|15|1|5|2|54||
+Purgatory|CO|O|22-26|8|12|83|114||
+Steamboat|CO|O|20-34|12|23|14|184|15|
+Telluride|CO|O|29|6|17|16|149|4|
+Vail|CO|O|26|9|33|45|277|13|
+Winter Park|CO|O|18|9|24|26|171|4|
+Wolf Creek|CO|O|42-50|10|11|144|144||
+Echo Mountain|CO|C||||||Dec 18
+Silverton Mountain|CO|C||||||Dec 31
+Sunlight Mountain|CO|C||||||Dec 18
+Alta|UT|O|54|5|8|93|118|7|
+Brian Head|UT|O|29|6|11|55|61||
+Brighton|UT|O|44|7|9|52|67|8|
+Deer Valley|UT|O|24|11|32|40|209|5|
+Park City|UT|O|32|19|41|64|349|8|
+Powder Mountain|UT|O|28|2|8|37|152|8|
+Snowbasin|UT|O|36|4|13|28|114|8|
+Snowbird|UT|O|50|7|14|91|149|5|
+Solitude|UT|O|38|6|8|38|82|6|
+Sundance|UT|O|20|5|10|9|85||
+Beaver Mountain|UT|C||||||Dec 14
+Eagle Point|UT|C||||||Dec 17
+Nordic Valley|UT|C||||||Dec 18
+Grand Targhee|WY|O|44|4|6|59|95|13|
+Hogadon Basin|WY|O|15|1|2|1|28||
+Jackson Hole|WY|O|4-43|10|13|62|141|13|
+Snow King|WY|O|8|2|8|2|41||
+Snowy Range|WY|O|16-21|5|5|20|33||
+White Pine|WY|O|18|2|2|16|27||
+Meadowlark|WY|C||||||Dec 27
+Big Sky|MT|O|29||40|124|320|9|
+Blacktail Mountain|MT|O|16|2|4|12|27|1|
+Bridger Bowl|MT|O|28|8|11||105|15|
+Discovery|MT|O|12-15|4|8|15|74|4|
+Great Divide|MT|O|6-12|3|6|7|127|3|
+Lost Trail Powder Mtn|MT|O|16-25|2|5|21|69|8|
+Montana Snowbowl|MT|O|6-28|1|5|8|37|2|
+Red Lodge Mountain|MT|O|9|4|7|9|70|2|
+Whitefish Mountain|MT|O|1-36|7|14|20|111|2|
+Maverick Mountain|MT|C||||||Dec 12
+Showdown Montana|MT|C||||||Dec 18
+Bogus Basin|ID|O|12-13|5|10||92|1|
+Brundage Mountain|ID|O|25-34|4|6|32|69|8|
+Lookout Pass|ID|O|5-18|2|5|18|59|15|
+Pomerelle|ID|O|25|2|3|13|32|2|
+Schweitzer|ID|O|10-30|3|10|11|92||
+Silver Mountain|ID|O|15|2|7|1|81|4|
+Sun Valley|ID|O|28|9|17|20|124|1|
+Tamarack|ID|O|12-28||7|21|59|10|
+Pebble Creek|ID|C||||||Dec 18
+Soldier Mountain|ID|C||||||Dec 18
+Angel Fire|NM|O|9|5|8|8|95||
+Pajarito|NM|O|12|2|6|4|53||
+Red River|NM|O|10-16|4|7|11|64||
+Sandia Peak|NM|O|8|1|4||35||
+Sipapu|NM|O|12-16|4|6|7|45||
+Ski Apache|NM|O|11|4|11|34|55||
+Ski Santa Fe|NM|O|20|5|7|32|87||
+Taos Ski Valley|NM|O|27|5|13|19|113||
+Enchanted Forest|NM|C||||||Dec 12
+Bear Mountain|CA|O|12-18||7|10|26||
+Bear Valley|CA|O|24-48|7|10||103||
+Boreal|CA|O|24|4|13|32|34||
+Dodge Ridge|CA|O|53|6|11|65|71||
+Donner Ski Ranch|CA|O|9-10|5|8|40|52||
+Heavenly|CA|O|14-20|16|27|30|111||
+Homewood|CA|O|14-39|2|7|7|67||
+Kirkwood|CA|O|26-40|9|13|51|84||
+Mammoth Mountain|CA|O|30-44|22|25|171|180||
+Mountain High|CA|O|18-26|2|14|8|59||
+Mt. Baldy|CA|O|15|1|4|3|26||
+Northstar|CA|O|34|10|20|68|100||
+Palisades Tahoe|CA|O|20-32|17|39|118|296||
+Sierra-at-Tahoe|CA|O|17-27|5|14|27|49||
+China Peak|CA|O|30|5|11|15|54||
+Snow Summit|CA|O|12-18||10|8|33||
+Snow Valley|CA|O|12-18||9|4|32||
+Soda Springs|CA|O|32|5|6|5|19|2|
+Sugar Bowl|CA|O|31-40|7|12|94|105||
+Tahoe Donner|CA|O|24|3|5|2|17|1|
+June Mountain|CA|C||||||Dec 12
+Mt. Shasta Ski Park|CA|C||||||Dec 18
+Yosemite Ski Area|CA|C||||||Dec 26
+49 Degrees North|WA|O|16|2|7|3|90|2|
+Crystal Mountain|WA|O|18-36|6|11|33|85|15|
+Mission Ridge|WA|O|12-20|5|7|23|55|3|
+Alpental|WA|C||||||Dec 26
+Bluewood|WA|C||||||Dec 18
+Mt. Baker|WA|C||||||Dec 18
+Mt. Spokane|WA|C||||||Dec 18
+Stevens Pass|WA|C||||||Dec 13
+Summit at Snoqualmie|WA|C||||||Dec 26
+White Pass|WA|C||||||Dec 18
+Mt. Hood Meadows|OR|O|21|3|12|10|87|22|
+Anthony Lakes|OR|C||||||Dec 12
+Hoodoo|OR|C||||||Dec 18
+Mt. Ashland|OR|C||||||Dec 18
+Mt. Bachelor|OR|C||||||Dec 12
+Mt. Hood Skibowl|OR|C||||||Dec 18
+Timberline Lodge|OR|C||||||Dec 18
+Willamette Pass|OR|C||||||Dec 18
+Bolton Valley|VT|O|5-10|2|6|2|71|1|
+Jay Peak|VT|O|12-36|2|9|6|82|3|
+Killington|VT|O|12-24|7|20|20|155||
+Okemo|VT|O|10-15|3|21|12|121||
+Pico Mountain|VT|O||1|6|2|57||
+Smugglers' Notch|VT|O|12-28|1|8|2|78||
+Stowe|VT|O|8-20|4|12|12|126|3|
+Stratton|VT|O|10|4|14|12|99||
+Sugarbush|VT|O|6-18|2|16|4|111|2|
+Bromley|VT|C||||||Dec 18
+Burke Mountain|VT|C||||||Dec 12
+Mad River Glen|VT|C||||||Dec 18
+Magic Mountain|VT|C||||||Dec 18
+Mount Snow|VT|C||||||Dec 12
+Black Mountain|NH|O|18-48|2|5|5|68||
+Bretton Woods|NH|O|18-24|3|8|3|100||
+Cannon Mountain|NH|O|5-12|2|9|7|98||
+Loon Mountain|NH|O|12-18|4|14|14|73||
+Ragged Mountain|NH|O|12-42|1|5|5|57||
+Waterville Valley|NH|O|30-35|3|10|15|62||
+Wildcat Mountain|NH|O|14|1|5|3|48||
+Cranmore|NH|W|6-12|0|8|0|60||
+Attitash|NH|C||||||Dec 19
+Gunstock|NH|C||||||Dec 18
+Mount Sunapee|NH|C||||||Dec 12
+Pats Peak|NH|C||||||Dec 19
+Saddleback|ME|O|15|2|6|3|68|1|
+Sugarloaf|ME|O|10-24|4|15|6|176||
+Sunday River|ME|O|12-18|6|19|21|140||
+Pleasant Mountain|ME|C||||||Dec 18
+Mt. Abram|ME|C||||||Dec 19
+Camden Snow Bowl|ME|C||||||Dec 19
+Whiteface|NY|O|10-30|3|11|10|97|1|
+Gore Mountain|NY|O|6-12||14|6|108||
+Belleayre|NY|O|6-24|3|8|7|62||
+Hunter Mountain|NY|C||||||Dec 12
+Windham|NY|C||||||Dec 19
+Holiday Valley|NY|C||||||Dec 19
+Greek Peak|NY|C||||||Dec 19
+Bristol Mountain|NY|C||||||Dec 26
+West Mountain|NY|C||||||Dec 12
+Plattekill|NY|C||||||Dec 19
+Whistler Blackcomb|BC|O|52|12|26|84|295|5|
+Revelstoke|BC|O|42|4|5|20|42|15|
+Big White|BC|O|32|5|16|9|119|2|
+Sun Peaks|BC|O|31|8|13|35|144|7|
+SilverStar|BC|O|29|2|10|12|133|7|
+Whitewater|BC|O|40|4|5||105|9|
+Panorama|BC|O|4-17|9|11|15|144|3|
+Powder King|BC|O|26-63|2|3|28|38|16|
+Hudson Bay Mountain|BC|O|42|4|4|25|41||
+Mt Washington|BC|O|14|7|10|5|84||
+Baldy Mountain|BC|O|21|2|4|10|40|3|
+Fernie|BC|C||||||Dec 14
+Red Mountain|BC|C||||||Dec 14
+Apex Mountain|BC|C||||||Dec 16
+Kicking Horse|BC|C||||||Dec 18
+Kimberley|BC|C||||||Dec 18
+Cypress Mountain|BC|C||||||Dec 18
+Grouse Mountain|BC|C||||||Dec 18
+Sasquatch Mountain|BC|C||||||Dec 18
+Mt Seymour|BC|C||||||Dec 19
+Manning Park|BC|C||||||Dec 19
+Banff Sunshine|AB|O|41|7|12|47|140|16|
+Lake Louise|AB|O|38|9|13|16|171|24|
+Marmot Basin|AB|O|25|4|7|33|91|15|
+Mt. Norquay|AB|O|12-14|4|7|10|60|3|
+Nakiska|AB|O|16-23|3|6|8|75|10|
+Castle Mountain|AB|O|15|3|7||117|4|
+WinSport|AB|C||||||Dec 18
+Tremblant|QC|O||7|14|4|102||
+Le Massif de Charlevoix|QC|O|8-10|2|8|6|53|2|
+Mont Saint-Sauveur|QC|O|6|2|9|2|42|2|
+Mont Blanc|QC|O|8|3|7|4|42||
+Mont Orford|QC|O|3|3|7|2|43||
+Stoneham|QC|O|1|3|6||43||
+Bromont|QC|O||1|11|1|125||
+Mont Sainte-Anne|QC|C||||||Dec 17
+Mont Sutton|QC|C||||||Dec 19
+Owl's Head|QC|C||||||Dec 12
+Massif du Sud|QC|C||||||Dec 19
+`;
+const ST={CO:['Colorado','Rockies'],UT:['Utah','Rockies'],WY:['Wyoming','Rockies'],MT:['Montana','Rockies'],ID:['Idaho','Rockies'],NM:['New Mexico','Rockies'],CA:['California','West Coast'],WA:['Washington','West Coast'],OR:['Oregon','West Coast'],VT:['Vermont','Northeast'],NH:['New Hampshire','Northeast'],ME:['Maine','Northeast'],NY:['New York','Northeast'],BC:['British Columbia','Canada'],AB:['Alberta','Canada'],QC:['Quebec','Canada']};
+const SLUG={CO:'colorado',UT:'utah',WY:'wyoming',MT:'montana',ID:'idaho',NM:'new-mexico',CA:'california',WA:'washington',OR:'oregon',VT:'vermont',NH:'new-hampshire',ME:'maine',NY:'new-york',BC:'british-columbia',AB:'alberta',QC:'quebec'};
+const PASS={"Heavenly": "E", "Kirkwood": "E", "Northstar": "E", "Stevens Pass": "E", "Attitash": "E", "Crotched Mountain": "E", "Hunter Mountain": "E", "Mount Snow": "E", "Mount Sunapee": "E", "Okemo": "E", "Stowe": "E", "Wildcat Mountain": "E", "Beaver Creek": "E", "Breckenridge": "E", "Crested Butte": "E", "Keystone": "E", "Park City": "E", "Telluride": "E", "Vail": "E", "Whistler Blackcomb": "E", "Fernie": "E", "Kicking Horse": "E", "Kimberley": "E", "Mont Sainte-Anne": "E", "Nakiska": "E", "Stoneham": "E", "Aspen Snowmass": "I", "Steamboat": "I", "Winter Park": "I", "Copper Mountain": "I", "Arapahoe Basin": "I", "Eldora": "I", "Palisades Tahoe": "I", "Sierra-at-Tahoe": "I", "Mammoth Mountain": "I", "June Mountain": "I", "Bear Mountain": "I", "Snow Summit": "I", "Snow Valley": "I", "Jackson Hole": "I", "Big Sky": "I", "Sun Valley": "I", "Schweitzer": "I", "Stratton": "I", "Sugarbush": "I", "Killington": "I", "Pico Mountain": "I", "Crystal Mountain": "I", "Summit at Snoqualmie": "I", "Mt. Bachelor": "I", "Sunday River": "I", "Sugarloaf": "I", "Loon Mountain": "I", "Taos Ski Valley": "I", "Deer Valley": "I", "Solitude": "I", "Brighton": "I", "Alta": "I", "Snowbird": "I", "Snowbasin": "I", "Tremblant": "I", "Le Massif de Charlevoix": "I", "Revelstoke": "I", "Red Mountain": "I", "Cypress Mountain": "I", "Panorama": "I", "Sun Peaks": "I", "SilverStar": "I", "Banff Sunshine": "I", "Lake Louise": "I", "Mt. Norquay": "I", "Tamarack": "B", "Cranmore": "B", "Grouse Mountain": "B"};
+const FC={"Arapahoe Basin": 4, "Aspen Snowmass": 5, "Beaver Creek": 6, "Breckenridge": 5, "Cooper": 4, "Copper Mountain": 5, "Crested Butte": 3, "Eldora": 2, "Granby Ranch": 3, "Howelsen Hill": 9, "Keystone": 4, "Loveland": 6, "Monarch": 0.8, "Powderhorn": 1, "Steamboat": 10, "Telluride": 2, "Vail": 6, "Winter Park": 6, "Echo Mountain": 0.5, "Silverton Mountain": 1, "Sunlight Mountain": 3, "Alta": 8, "Brighton": 8, "Deer Valley": 4, "Park City": 4, "Powder Mountain": 6, "Snowbasin": 6, "Snowbird": 8, "Solitude": 7, "Sundance": 5, "Beaver Mountain": 8, "Eagle Point": 0.2, "Nordic Valley": 5, "Grand Targhee": 18, "Hogadon Basin": 0.3, "Jackson Hole": 7, "Snow King": 6, "Snowy Range": 4, "White Pine": 1, "Meadowlark": 3, "Maverick Mountain": 6, "Showdown Montana": 12, "Bogus Basin": 5, "Brundage Mountain": 13, "Lookout Pass": 9, "Pomerelle": 2, "Schweitzer": 6, "Silver Mountain": 11, "Sun Valley": 0.2, "Tamarack": 7, "Pebble Creek": 6, "Soldier Mountain": 0.3, "49 Degrees North": 5, "Crystal Mountain": 9, "Mission Ridge": 3, "Alpental": 12, "Bluewood": 14, "Mt. Baker": 18, "Mt. Spokane": 8, "Stevens Pass": 19, "Summit at Snoqualmie": 4, "White Pass": 24, "Mt. Hood Meadows": 13, "Anthony Lakes": 16, "Hoodoo": 7, "Mt. Bachelor": 10, "Mt. Hood Skibowl": 3, "Timberline Lodge": 16, "Willamette Pass": 3, "Bolton Valley": 0.1, "Jay Peak": 0.3, "Smugglers' Notch": 0.1, "Stowe": 0.2, "Burke Mountain": 0, "Saddleback": 0, "Sugarloaf": 0, "Baldy Mountain": 10, "Big White": 10, "Hudson Bay Mountain": 15, "Mt Washington": 6, "Powder King": 7, "Revelstoke": 3, "SilverStar": 6, "Sun Peaks": 2, "Whistler Blackcomb": 18, "Whitewater": 8, "Apex Mountain": 9, "Cypress Mountain": 16, "Fernie": 0.8, "Grouse Mountain": 16, "Kicking Horse": 0.2, "Manning Park": 12, "Mt Seymour": 20, "Red Mountain": 6, "Sasquatch Mountain": 10, "Castle Mountain": 1, "Marmot Basin": 2, "Angel Fire": 3, "Sipapu": 0.7, "Ski Apache": 0.3, "Ski Santa Fe": 1, "Taos Ski Valley": 0.1, "Bromont": 0, "Le Massif de Charlevoix": 0.5, "Mont Blanc": 0.3, "Mont Orford": 0, "Mont Saint-Sauveur": 0.2, "Stoneham": 2, "Tremblant": 1, "Mont Sainte-Anne": 1, "Mont Sutton": 0, "Owl's Head": 0, "Massif du Sud": 0.8};
+const SNOWPACK={"CO": 31, "UT": 110, "CA": 74, "VT": 80, "WY": 28, "BC": 11};
+const n=v=>v===''?null:+v;
+const R=RAW.trim().split('\n').map(l=>{const[name,st,s,base,lo,lt,ro,rt,snow,opens]=l.split('|');const bm=base?Math.max(...base.split('-').map(Number)):null;return{name,fc:FC[name]??null,pass:PASS[name]||'',st,s,base,bm,lo:n(lo),lt:n(lt),ro:n(ro),rt:n(rt),snow:n(snow),opens}});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const open=R.filter(r=>r.s!=='C');
+const deep=open.reduce((a,b)=>(b.bm||0)>(a.bm||0)?b:a);
+const fresh=open.reduce((a,b)=>(b.snow||0)>(a.snow||0)?b:a);
+document.getElementById('stats').innerHTML=[
+`<div class="stat"><div class="num">${open.length}</div><span>of ${R.length} resorts open</span></div>`,
+`<div class="stat"><div class="num">${R.length-open.length}</div><span>still waiting to open</span></div>`,
+`<div class="stat"><div class="num">${deep.bm}″</div><span>deepest base: <b>${esc(deep.name)}</b></span></div>`,
+`<div class="stat"><div class="num">${fresh.snow}″</div><span>most new snow, 3 days: <b>${esc(fresh.name)}</b></span></div>`].join('');
+const regions=['All','Rockies','West Coast','Northeast','Canada'];
+let region='All';
+try{region=localStorage.getItem('ski-region')||'All'}catch(e){}
+const rg=document.getElementById('regions');
+const drawChips=()=>{rg.innerHTML=regions.map(r=>`<button class="chip" data-r="${r}" aria-pressed="${r===region}">${r}</button>`).join('')};
+const stSel=document.getElementById('st');
+const fillStates=()=>{const keep=stSel.value;stSel.innerHTML='<option value="">All states and provinces</option>'+Object.keys(ST).filter(k=>region==='All'||ST[k][1]===region).sort((a,b)=>ST[a][0].localeCompare(ST[b][0])).map(k=>`<option value="${k}">${ST[k][0]}</option>`).join('');if([...stSel.options].some(o=>o.value===keep))stSel.value=keep};
+const pct=(a,b)=>a!=null&&b?Math.round(a/b*100):null;
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('ski-favs')||'[]'))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem('ski-favs',JSON.stringify([...fav]))}catch(e){}};
+const key=r=>r.st+':'+r.name;
+let favOnly=false,sk='name',dir=1;
+try{const s=JSON.parse(localStorage.getItem('ski-sort')||'null');if(s){sk=s.k;dir=s.d}}catch(e){}
+const COLS=[['fav','★',''],['name','Resort',''],['st','State / prov.',''],['s','Status',''],['pass','Pass',''],['base','Base','r'],['snow','New snow (3 days)','r'],['lifts','Lifts open','r'],['runs','Runs open','r']];
+const val={name:r=>r.name.toLowerCase(),st:r=>ST[r.st][0],s:r=>({O:0,W:1,C:2})[r.s],base:r=>r.bm,snow:r=>r.snow,lifts:r=>pct(r.lo,r.lt),runs:r=>pct(r.ro,r.rt),pass:r=>r.pass?({E:'a',I:'b',B:'c'})[r.pass]:null,fav:r=>fav.has(key(r))?0:1};
+const head=document.getElementById('head');
+const drawHead=()=>{head.innerHTML=COLS.map(([k,l,c])=>k==='fav'?`<th scope="col" aria-label="Favorite">★</th>`:`<th scope="col" class="${c}"${sk===k?` aria-sort="${dir>0?'ascending':'descending'}"`:''}><button data-k="${k}">${l}${sk===k?(dir>0?' ▲':' ▼'):''}</button></th>`).join('')};
+const meter=(a,b)=>{const p=pct(a,b);if(a==null&&b==null)return '<span class="dim">–</span>';return `<span class="m"><span class="num">${a??'–'}/${b??'–'}</span><span class="t"><span class="f" style="width:${p||0}%"></span></span></span>`};
+let opened=new Set();
+const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+const detail=r=>{const [sn]=ST[r.st],c=r.s==='C',tp=pct(r.ro,r.rt),lp=pct(r.lo,r.lt),sp=SNOWPACK[r.st];
+const peers=R.filter(x=>x.st===r.st&&x.s!=='C'&&x.bm!=null).sort((a,b)=>b.bm-a.bm);const rank=peers.indexOf(r)+1;
+const parts=[];
+if(c)parts.push(`${esc(r.name)} hasn't opened for the season yet. The resort is projecting <b>${esc(r.opens)}</b>.`);
+else{parts.push(`${r.s==='W'?'Open weekends only':'Open'}${r.ro!=null&&r.rt?` with ${r.ro} of ${r.rt} runs (${tp}%)`:''}${r.lo!=null&&r.lt?` and ${r.lo} of ${r.lt} lifts spinning`:''}.`);
+if(r.base)parts.push(`Base depth is ${esc(r.base)}″${rank&&peers.length>1?`, ${rank===1?'the deepest':rank===peers.length?'the shallowest':'the '+ord(rank)+' deepest'} of ${peers.length} open ${sn} resorts`:''}.`);
+parts.push(r.snow!=null?`${r.snow}″ of new snow in the last 3 days.`:'No new snow reported in the last 3 days.');}
+if(r.fc!=null)parts.push(r.fc>=1?`About ${r.fc}″ more is forecast over the next 3 days.`:'Little or no snow is forecast over the next 3 days.');
+let v='';if(!c){const s=r.snow||0,f=r.fc||0,p=tp??lp??0;v=s>=10||f>=10?'Powder alert':s>=5?'Fresh snow':p>=75?'Most terrain open':p>=40?'Solid early season':'Limited terrain so far'}
+const tile=(val,lab)=>`<div class="tile"><b>${val}</b>${lab}</div>`;
+const tiles=[c?tile(esc(r.opens),'projected opening'):tile(r.base?esc(r.base)+'″':'–','base depth'),
+c?'':tile(r.snow!=null?r.snow+'″':'–','new snow, last 3 days'),
+tile(r.fc!=null?r.fc+'″':'–','forecast, next 3 days'),
+c?'':tile(tp!=null?tp+'%':'–','of runs open'),
+c?'':tile(lp!=null?lp+'%':'–','of lifts open'),
+sp!=null?tile(sp+'%',`${sn} snowpack vs. normal`):''].join('');
+const passTxt=r.pass==='E'?'On the Epic Pass.':r.pass==='I'?'On the Ikon Pass.':r.pass==='B'?'An Ikon bonus mountain (2 days on the full Ikon Pass).':'Not on Epic or Ikon. Buy a lift ticket or the resort\'s own pass.';
+const qs=encodeURIComponent(r.name+' '+sn+' ski conditions today');
+return `<tr class="det"><td colspan="9"><div class="dp"><div class="row" style="gap:12px"><h3>${esc(r.name)}, ${sn}</h3>${v?`<span class="verdict">${v}</span>`:''}</div>
+<p class="lead">${parts.join(' ')}</p>
+<div class="tiles">${tiles}</div>
+${!c&&tp!=null?`<div style="font-size:14px;color:var(--mute)">Terrain open: ${r.ro} of ${r.rt} runs<span class="bigbar"><span style="width:${tp}%"></span></span></div>`:''}
+<div class="dl"><span>${passTxt}</span><a href="https://www.onthesnow.com/${SLUG[r.st]}/skireport">${sn} snow report</a><a href="https://www.google.com/search?q=${qs}">Search for today's conditions</a></div>
+<p class="dim" style="margin:0;font-size:13px">Snapshot from December 12, 2026. The verdict is a rough guide based on new snow, the forecast and terrain open.</p></div></td></tr>`};
+const row=r=>{const [sn]=ST[r.st],f=fav.has(key(r)),lbl={O:'Open',C:'Opens '+r.opens,W:'Weekends'}[r.s],c=r.s==='C';
+return `<tr class="${f?'fav':''}"><td><button class="star" data-f="${esc(key(r))}" aria-pressed="${f}" aria-label="${f?'Remove':'Add'} ${esc(r.name)} ${f?'from':'to'} favorites">${f?'★':'☆'}</button></td><td class="name"><button class="nb" data-o="${esc(key(r))}" aria-expanded="${opened.has(key(r))}">${esc(r.name)}</button></td><td class="loc"><a href="https://www.onthesnow.com/${SLUG[r.st]}/skireport" title="Latest ${sn} report">${sn}</a></td><td><span class="pill ${r.s}">${esc(lbl)}</span></td><td>${r.pass?`<span class="ps ${r.pass}">${({E:'Epic',I:'Ikon',B:'Ikon bonus'})[r.pass]}</span>`:'<span class="dim">–</span>'}</td><td class="r num">${r.base?esc(r.base)+'″':'<span class="dim">–</span>'}</td><td class="r num">${r.snow!=null?r.snow+'″':'<span class="dim">–</span>'}</td><td class="r">${c?'<span class="dim">–</span>':meter(r.lo,r.lt)}</td><td class="r">${c?'<span class="dim">–</span>':meter(r.ro,r.rt)}</td></tr>${opened.has(key(r))?detail(r):''}`};
+const ps=document.getElementById('pass'),q=document.getElementById('q'),stat=document.getElementById('status'),fo=document.getElementById('favonly');
+const cmp=(a,b)=>{const x=val[sk](a),y=val[sk](b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*dir};
+const render=()=>{const t=q.value.trim().toLowerCase();
+const L=R.filter(r=>(!ps.value||(ps.value==='E'?r.pass==='E':ps.value==='I'?r.pass==='I'||r.pass==='B':!r.pass))&&(!favOnly||fav.has(key(r)))&&(region==='All'||ST[r.st][1]===region)&&(!stSel.value||r.st===stSel.value)&&(!stat.value||(stat.value==='O'?r.s!=='C':r.s==='C'))&&(!t||(r.name+' '+ST[r.st][0]+' '+r.st).toLowerCase().includes(t)));
+L.sort((a,b)=>val.fav(a)-val.fav(b)||cmp(a,b)||a.name.localeCompare(b.name));
+const o=L.filter(r=>r.s!=='C').length;
+document.getElementById('count').textContent=`${L.length} resort${L.length===1?'':'s'} shown, ${o} open · ${fav.size} favorite${fav.size===1?'':'s'}`;
+document.getElementById('rows').innerHTML=L.length?L.map(row).join(''):`<tr><td colspan="9" class="empty">${favOnly&&!fav.size?'No favorites yet. Tap ☆ next to a resort to add one.':'No resorts match. Try clearing the search or picking another region.'}</td></tr>`};
+head.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(sk===k)dir=-dir;else{sk=k;dir=['base','snow','lifts','runs'].includes(k)?-1:1}try{localStorage.setItem('ski-sort',JSON.stringify({k:sk,d:dir}))}catch(e){}drawHead();render()});
+document.getElementById('rows').addEventListener('click',e=>{const nb=e.target.closest('.nb');if(nb){const k=nb.dataset.o;opened.has(k)?opened.delete(k):opened.add(k);render();return}const b=e.target.closest('.star');if(!b)return;const k=b.dataset.f;fav.has(k)?fav.delete(k):fav.add(k);saveFav();render()});
+fo.addEventListener('click',()=>{favOnly=!favOnly;fo.setAttribute('aria-pressed',favOnly);render()});
+rg.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;region=b.dataset.r;try{localStorage.setItem('ski-region',region)}catch(e){}drawChips();fillStates();render()});
+[q,stSel,stat,ps].forEach(el=>el.addEventListener('input',render));
+drawHead();
+drawChips();fillStates();render();
+}
+</script>
+</body>
+</html>
