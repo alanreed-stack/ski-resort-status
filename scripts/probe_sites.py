@@ -1,19 +1,19 @@
-"""One-off: look at how resort sites publish lift and terrain status."""
-import re, urllib.request
-URLS = [
- "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
- "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
-]
-for u in URLS:
+"""One-off: check the public Liftie API and Whistler's robots.txt."""
+import json, urllib.request
+UA = {"User-Agent": "ski-resort-status/1.0 (github.com/alanreed-stack/ski-resort-status)"}
+def get(u):
     try:
-        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "Accept": "text/html"})
-        page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+        r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30)
+        return r.status, r.read().decode("utf-8", "replace")
     except Exception as e:
-        print(u, "ERR", e); continue
-    print("URL", u, len(page))
-    for m in re.finditer(r"(TerrainStatusFeed|terrainStatus|LiftStatus|liftStatus|__NEXT_DATA__|window\.__[A-Z_]+|FR\.[A-Za-z]+\s*=)", page):
-        print("  hit", m.group(1), m.start(), page[m.start():m.start()+300].replace("\n"," "))
-        break
-    i = page.find("TerrainStatusFeed")
-    if i >= 0:
-        print(page[i:i+3000])
+        return "ERR", str(e)
+s, t = get("https://liftie.info/api/resort/whistler-blackcomb")
+print("LIFTIE", s, t[:1500])
+s, t = get("https://liftie.info/api/meta")
+print("META", s, t[:300])
+try:
+    print("META count", len(json.loads(t)))
+except Exception as e:
+    print("meta parse", e)
+s, t = get("https://www.whistlerblackcomb.com/robots.txt")
+print("ROBOTS", s, t[:1500])
