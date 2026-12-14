@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-13T21:49:02Z",
+ "updated": "2026-12-14T01:28:32Z",
  "source": "OnTheSnow state and province ski reports",
  "stale_states": [],
  "snowpack": {
   "CO": 35,
   "UT": 113,
   "WY": 18,
-  "MT": 55,
-  "ID": 35,
+  "MT": 58,
+  "ID": 38,
   "NM": 43,
   "CA": 64,
-  "WA": 32,
+  "WA": 26,
   "OR": 43,
   "VT": 67,
   "NH": 97,
@@ -347,11 +347,14 @@
    "fc": 11,
    "s": "O",
    "base": "49",
-   "lo": 13,
-   "lt": 26,
-   "ro": 89,
+   "lo": 17,
+   "lt": 17,
+   "ro": 113,
    "rt": 295,
-   "snow": 2
+   "snow": 2,
+   "src": "resort",
+   "src_time": "2026-12-14T01:24:56Z",
+   "site": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Whitewater",
@@ -375,7 +378,7 @@
    "fc": null,
    "s": "O",
    "base": "12-18",
-   "lo": 4,
+   "lo": null,
    "lt": 7,
    "ro": 10,
    "rt": 26,
@@ -447,9 +450,12 @@
    "base": "14-21",
    "lo": 16,
    "lt": 27,
-   "ro": 30,
-   "rt": 111,
-   "snow": null
+   "ro": 64,
+   "rt": 113,
+   "snow": null,
+   "src": "resort",
+   "src_time": "2026-12-14T01:24:04Z",
+   "site": "https://www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Homewood",
@@ -488,10 +494,13 @@
    "s": "O",
    "base": "25-40",
    "lo": 12,
-   "lt": 13,
-   "ro": 83,
-   "rt": 84,
-   "snow": null
+   "lt": 12,
+   "ro": 102,
+   "rt": 111,
+   "snow": null,
+   "src": "resort",
+   "src_time": "2026-12-14T01:25:51Z",
+   "site": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Mammoth Mountain",
@@ -552,11 +561,14 @@
    "fc": null,
    "s": "O",
    "base": "34",
-   "lo": 10,
-   "lt": 20,
-   "ro": 68,
-   "rt": 100,
-   "snow": null
+   "lo": 1,
+   "lt": 19,
+   "ro": 72,
+   "rt": 108,
+   "snow": null,
+   "src": "resort",
+   "src_time": "2026-12-14T01:25:03Z",
+   "site": "https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Palisades Tahoe",
@@ -608,7 +620,7 @@
    "fc": null,
    "s": "O",
    "base": "12-18",
-   "lo": 5,
+   "lo": null,
    "lt": 10,
    "ro": 8,
    "rt": 33,
@@ -622,7 +634,7 @@
    "fc": null,
    "s": "O",
    "base": "12-18",
-   "lo": 4,
+   "lo": null,
    "lt": 9,
    "ro": 4,
    "rt": 32,
@@ -715,11 +727,14 @@
    "fc": 3,
    "s": "O",
    "base": "18",
-   "lo": 10,
+   "lo": 9,
    "lt": 25,
-   "ro": 32,
-   "rt": 173,
-   "snow": 10
+   "ro": 25,
+   "rt": 182,
+   "snow": 10,
+   "src": "resort",
+   "src_time": "2026-12-14T01:19:10Z",
+   "site": "https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Breckenridge",
@@ -731,9 +746,12 @@
    "base": "18",
    "lo": 22,
    "lt": 35,
-   "ro": 20,
-   "rt": 188,
-   "snow": 6
+   "ro": 21,
+   "rt": 226,
+   "snow": 6,
+   "src": "resort",
+   "src_time": "2026-12-14T01:27:03Z",
+   "site": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Cooper",
@@ -838,9 +856,12 @@
    "base": "18",
    "lo": 14,
    "lt": 21,
-   "ro": 32,
-   "rt": 140,
-   "snow": 5
+   "ro": 33,
+   "rt": 144,
+   "snow": 5,
+   "src": "resort",
+   "src_time": "2026-12-14T01:26:02Z",
+   "site": "https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Loveland",
@@ -952,11 +973,14 @@
    "fc": 4,
    "s": "O",
    "base": "26",
-   "lo": 9,
-   "lt": 33,
-   "ro": 45,
+   "lo": 12,
+   "lt": 34,
+   "ro": 76,
    "rt": 277,
-   "snow": 8
+   "snow": 8,
+   "src": "resort",
+   "src_time": "2026-12-14T01:25:46Z",
+   "site": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Winter Park",
@@ -1081,8 +1105,8 @@
    "slug": "schweitzer",
    "fc": 8,
    "s": "O",
-   "base": "10-30",
-   "lo": 3,
+   "base": "13-33",
+   "lo": 4,
    "lt": 10,
    "ro": 17,
    "rt": 92,
@@ -1260,12 +1284,12 @@
    "slug": "big-sky-resort",
    "fc": 8,
    "s": "O",
-   "base": "30",
-   "lo": 31,
+   "base": "35",
+   "lo": null,
    "lt": 40,
-   "ro": 177,
+   "ro": 199,
    "rt": 320,
-   "snow": 13
+   "snow": 17
   },
   {
    "name": "Blacktail Mountain",
@@ -1288,12 +1312,12 @@
    "slug": "bridger-bowl",
    "fc": 6,
    "s": "O",
-   "base": "26",
+   "base": "29",
    "lo": 8,
    "lt": 11,
    "ro": null,
    "rt": 105,
-   "snow": 15
+   "snow": 17
   },
   {
    "name": "Discovery",
@@ -1550,11 +1574,11 @@
    "pass": "",
    "slug": "ragged-mountain-resort",
    "fc": null,
-   "s": "O",
+   "s": "W",
    "base": "12-42",
-   "lo": 1,
+   "lo": 0,
    "lt": 5,
-   "ro": 5,
+   "ro": 0,
    "rt": 57,
    "snow": null
   },
@@ -1602,7 +1626,10 @@
    "lt": 5,
    "ro": 5,
    "rt": 48,
-   "snow": null
+   "snow": null,
+   "src": "resort",
+   "src_time": "2026-12-14T01:27:38Z",
+   "site": "https://www.skiwildcat.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Angel Fire",
@@ -1704,12 +1731,12 @@
    "slug": "ski-santa-fe",
    "fc": 5,
    "s": "O",
-   "base": "24",
+   "base": "26",
    "lo": 5,
    "lt": 7,
    "ro": 33,
    "rt": 87,
-   "snow": 8
+   "snow": 11
   },
   {
    "name": "Taos Ski Valley",
@@ -2390,11 +2417,14 @@
    "fc": 3,
    "s": "O",
    "base": "36",
-   "lo": 19,
-   "lt": 41,
-   "ro": 78,
+   "lo": 18,
+   "lt": 43,
+   "ro": 85,
    "rt": 349,
-   "snow": 14
+   "snow": 14,
+   "src": "resort",
+   "src_time": "2026-12-14T01:22:30Z",
+   "site": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Powder Mountain",
@@ -2561,7 +2591,10 @@
    "lt": 18,
    "ro": 6,
    "rt": 86,
-   "snow": null
+   "snow": null,
+   "src": "resort",
+   "src_time": "2026-12-14T01:21:09Z",
+   "site": "https://www.mountsnow.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Okemo",
@@ -2624,9 +2657,12 @@
    "base": "8-20",
    "lo": 5,
    "lt": 12,
-   "ro": 14,
-   "rt": 126,
-   "snow": 1
+   "ro": 15,
+   "rt": 130,
+   "snow": 1,
+   "src": "resort",
+   "src_time": "2026-12-14T01:22:33Z",
+   "site": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
    "name": "Stratton Mountain",
@@ -2696,7 +2732,7 @@
    "fc": 12,
    "s": "O",
    "base": "17-35",
-   "lo": 7,
+   "lo": 5,
    "lt": 11,
    "ro": 36,
    "rt": 85,
