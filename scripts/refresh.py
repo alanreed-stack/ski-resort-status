@@ -49,13 +49,33 @@ IKON_BONUS = {"Tamarack", "Cranmore", "Cranmore Mountain", "Grouse Mountain"}
 UA = {"User-Agent": "ski-resort-status/1.0 (github.com/alanreed-stack/ski-resort-status)"}
 
 # Resorts whose own websites publish live lift and trail status (Vail Resorts' FR.TerrainStatusFeed).
-# Keys are the short names refresh.py produces from OnTheSnow; values are the resort's domain.
+# Keys are the short names refresh.py produces from OnTheSnow; values are the resort's status page.
+VR = "/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+VR2 = "/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
 RESORT_SITES = {
-    "Whistler Blackcomb": "whistlerblackcomb.com", "Vail": "vail.com", "Breckenridge": "breckenridge.com",
-    "Keystone": "keystoneresort.com", "Beaver Creek": "beavercreek.com", "Park City": "parkcitymountain.com",
-    "Heavenly": "skiheavenly.com", "Northstar California": "northstarcalifornia.com", "Kirkwood": "kirkwood.com",
-    "Stowe Mountain": "stowe.com", "Mount Snow": "mountsnow.com", "Wildcat Mountain": "skiwildcat.com",
+    "Whistler Blackcomb": "https://www.whistlerblackcomb.com" + VR, "Vail": "https://www.vail.com" + VR,
+    "Breckenridge": "https://www.breckenridge.com" + VR, "Keystone": "https://www.keystoneresort.com" + VR,
+    "Beaver Creek": "https://www.beavercreek.com" + VR, "Park City": "https://www.parkcitymountain.com" + VR,
+    "Heavenly": "https://www.skiheavenly.com" + VR, "Northstar California": "https://www.northstarcalifornia.com" + VR,
+    "Kirkwood": "https://www.kirkwood.com" + VR, "Stowe Mountain": "https://www.stowe.com" + VR,
+    "Mount Snow": "https://www.mountsnow.com" + VR, "Wildcat Mountain": "https://www.skiwildcat.com" + VR,
+    "Okemo": "https://www.okemo.com" + VR2, "Attitash": "https://www.attitash.com" + VR2,
+    "Mount Sunapee": "https://www.mountsunapee.com" + VR2, "Stevens Pass": "https://www.stevenspass.com" + VR2,
+    "Crested Butte": "https://www.skicb.com" + VR2,
 }
+
+# Resorts on MountainPowder's public status feed (used by Alterra and partner resorts' own sites).
+# Values are the feed's resortId; the page link goes to the resort's own conditions page.
+MTNPOWDER = {
+    "Stratton Mountain": (1, "https://www.stratton.com"), "Tremblant": (4, "https://www.tremblant.ca"),
+    "Winter Park": (5, "https://www.winterparkresort.com"), "Steamboat": (6, "https://www.steamboat.com"),
+    "Deer Valley": (49, "https://www.deervalley.com"), "Bear Mountain": (57, "https://www.bigbearmountainresort.com"),
+    "Snow Summit": (58, "https://www.bigbearmountainresort.com"), "June Mountain": (59, "https://www.junemountain.com"),
+    "Mammoth Mountain": (60, "https://www.mammothmountain.com"), "Palisades Tahoe": (61, "https://www.palisadestahoe.com"),
+    "Solitude": (65, "https://www.solitudemountain.com"), "Sugarbush": (70, "https://www.sugarbush.com"),
+    "Crystal Mountain": (80, "https://www.crystalmountainresort.com"), "Arapahoe Basin": (93, "https://www.arapahoebasin.com"),
+}
+
 # Lift status codes in the feed: 0 closed, 1 open, 2 on hold, 3 scheduled.
 LIFT_RUNNING = {1, 2, 3}
 
@@ -109,9 +129,20 @@ def fetch(url):
     raise RuntimeError(f"could not fetch {url}")
 
 
-def resort_site_status(domain):
+def mtnpowder_status(resort_id):
+    """Runs open from MountainPowder's feed, or None if it lists no trails."""
+    feed = json.loads(fetch(f"https://mtnpowder.com/feed?resortId={resort_id}"))
+    trails = [t for area in feed.get("MountainAreas") or [] for t in area.get("Trails") or []]
+    if not trails:
+        return None
+    is_open = lambda s: s == "open" or s.endswith("_open")  # upper_open, lower_open count; ski-school-only doesn't
+    return {"ro": sum(1 for t in trails if is_open(t.get("StatusEnglish") or "")), "rt": len(trails),
+            "src": "resort", "src_time": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
+def resort_site_status(url):
     """Lift and trail counts from a Vail Resorts site, or None if the feed isn't there."""
-    page = fetch(f"https://www.{domain}/the-mountain/mountain-conditions/terrain-and-lift-status.aspx")
+    page = fetch(url)
     m = re.search(r"FR\.TerrainStatusFeed\s*=\s*(\{.*?\});\s*\n", page, re.S)
     if not m:
         return None
@@ -187,24 +218,29 @@ def main():
             snowpack[st] = sp
         time.sleep(1)
     by_name = {r["name"]: r for r in resorts}
-    for name, domain in RESORT_SITES.items():
+    sources = [(n, lambda u=u: resort_site_status(u), u) for n, u in RESORT_SITES.items()]
+    sources += [(n, lambda i=i: mtnpowder_status(i), site) for n, (i, site) in MTNPOWDER.items()]
+    live_count = 0
+    for name, get_live, site in sources:
         r = by_name.get(name)
         if not r or r["s"] == "C":
             continue
         try:
-            live = resort_site_status(domain)
+            live = get_live()
         except Exception as e:  # noqa: BLE001 - fall back to OnTheSnow numbers
-            print(f"{name}: resort site failed ({e}); keeping OnTheSnow numbers", file=sys.stderr)
+            print(f"{name}: resort source failed ({e}); keeping OnTheSnow numbers", file=sys.stderr)
             continue
         if not live:
-            print(f"{name}: no lift/trail feed on {domain}; keeping OnTheSnow numbers")
+            print(f"{name}: no trail data from resort source; keeping OnTheSnow numbers")
             continue
-        print(f"{name}: resort site {live['ro']}/{live['rt']} runs")
-        # Only runs are taken from the resort. Its lift feed lists some lifts as "scheduled" after hours and
-        # leaves others out, so lift counts stay with OnTheSnow's daily report.
-        live.pop("lo"), live.pop("lt")
-        r.update(live, site=f"https://www.{domain}/the-mountain/mountain-conditions/terrain-and-lift-status.aspx")
+        # Only runs are taken from the resort. Lift feeds list some lifts as "scheduled" after hours and
+        # leave others out, so lift counts stay with OnTheSnow's daily report.
+        live.pop("lo", None), live.pop("lt", None)
+        print(f"{name}: resort source {live['ro']}/{live['rt']} runs (OnTheSnow {r.get('ro')}/{r.get('rt')})")
+        r.update(live, site=site)
+        live_count += 1
         time.sleep(1)
+    print(f"live run counts for {live_count} resorts")
     path = Path(__file__).resolve().parent.parent / "data" / "resorts.json"
     if failed:
         # Keep the last good rows for any state that failed this time.
