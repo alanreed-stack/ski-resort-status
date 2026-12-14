@@ -46,7 +46,18 @@ IKON = {"Aspen Snowmass", "Steamboat", "Winter Park", "Copper Mountain", "Arapah
         "Panorama", "Panorama Mountain", "Sun Peaks", "SilverStar", "Banff Sunshine", "Lake Louise", "Mt. Norquay"}
 IKON_BONUS = {"Tamarack", "Cranmore", "Cranmore Mountain", "Grouse Mountain"}
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; ski-resort-status/1.0)"}
+UA = {"User-Agent": "ski-resort-status/1.0 (github.com/alanreed-stack/ski-resort-status)"}
+
+# Resorts whose own websites publish live lift and trail status (Vail Resorts' FR.TerrainStatusFeed).
+# Keys are the short names refresh.py produces from OnTheSnow; values are the resort's domain.
+RESORT_SITES = {
+    "Whistler Blackcomb": "whistlerblackcomb.com", "Vail": "vail.com", "Breckenridge": "breckenridge.com",
+    "Keystone": "keystoneresort.com", "Beaver Creek": "beavercreek.com", "Park City": "parkcitymountain.com",
+    "Heavenly": "skiheavenly.com", "Northstar California": "northstarcalifornia.com", "Kirkwood": "kirkwood.com",
+    "Stowe Mountain": "stowe.com", "Mount Snow": "mountsnow.com", "Wildcat Mountain": "skiwildcat.com",
+}
+# Lift status codes in the feed: 0 closed, 1 open, 2 on hold, 3 scheduled to run today.
+LIFT_RUNNING = {1, 2, 3}
 
 
 def short_name(name, slug):
@@ -98,6 +109,35 @@ def fetch(url):
     raise RuntimeError(f"could not fetch {url}")
 
 
+def resort_site_status(domain):
+    """Lift and trail counts from a Vail Resorts site, or None if the feed isn't there."""
+    page = fetch(f"https://www.{domain}/the-mountain/mountain-conditions/terrain-and-lift-status.aspx")
+    m = re.search(r"FR\.TerrainStatusFeed\s*=\s*(\{.*?\});\s*\n", page, re.S)
+    if not m:
+        return None
+    feed = json.loads(m.group(1))
+    lifts, trails = {}, {}
+    for area in feed.get("GroomingAreas") or []:
+        for lift in area.get("Lifts") or []:
+            lifts[lift["Id"]] = lift
+        for trail in area.get("Trails") or []:
+            trails[trail["Id"]] = trail
+    for lift in feed.get("Lifts") or []:
+        lifts[lift["Id"]] = lift
+    if not trails:
+        return None
+    ms = re.search(r"\d+", feed.get("Date") or "")
+    when = datetime.fromtimestamp(int(ms.group()) / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if ms else None
+    return {
+        "lo": sum(1 for x in lifts.values() if x.get("Status") in LIFT_RUNNING) if lifts else None,
+        "lt": len(lifts) or None,
+        "ro": sum(1 for x in trails.values() if x.get("IsOpen")),
+        "rt": len(trails),
+        "src": "resort",
+        "src_time": when,
+    }
+
+
 def parse_state(st, slug):
     page = fetch(f"https://www.onthesnow.com/{slug}/skireport")
     out = []
@@ -145,6 +185,24 @@ def main():
         resorts += rows
         if sp is not None:
             snowpack[st] = sp
+        time.sleep(1)
+    by_name = {r["name"]: r for r in resorts}
+    for name, domain in RESORT_SITES.items():
+        r = by_name.get(name)
+        if not r or r["s"] == "C":
+            continue
+        try:
+            live = resort_site_status(domain)
+        except Exception as e:  # noqa: BLE001 - fall back to OnTheSnow numbers
+            print(f"{name}: resort site failed ({e}); keeping OnTheSnow numbers", file=sys.stderr)
+            continue
+        if not live:
+            print(f"{name}: no lift/trail feed on {domain}; keeping OnTheSnow numbers")
+            continue
+        print(f"{name}: resort site {live['lo']}/{live['lt']} lifts, {live['ro']}/{live['rt']} runs")
+        if live["lo"] is None:
+            live.pop("lo"), live.pop("lt")
+        r.update(live, site=f"https://www.{domain}/the-mountain/mountain-conditions/terrain-and-lift-status.aspx")
         time.sleep(1)
     path = Path(__file__).resolve().parent.parent / "data" / "resorts.json"
     if failed:
