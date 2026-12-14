@@ -56,7 +56,7 @@ RESORT_SITES = {
     "Heavenly": "skiheavenly.com", "Northstar California": "northstarcalifornia.com", "Kirkwood": "kirkwood.com",
     "Stowe Mountain": "stowe.com", "Mount Snow": "mountsnow.com", "Wildcat Mountain": "skiwildcat.com",
 }
-# Lift status codes in the feed: 0 closed, 1 open, 2 on hold, 3 scheduled to run today.
+# Lift status codes in the feed: 0 closed, 1 open, 2 on hold, 3 scheduled.
 LIFT_RUNNING = {1, 2, 3}
 
 
@@ -199,9 +199,10 @@ def main():
         if not live:
             print(f"{name}: no lift/trail feed on {domain}; keeping OnTheSnow numbers")
             continue
-        print(f"{name}: resort site {live['lo']}/{live['lt']} lifts, {live['ro']}/{live['rt']} runs")
-        if live["lo"] is None:
-            live.pop("lo"), live.pop("lt")
+        print(f"{name}: resort site {live['ro']}/{live['rt']} runs")
+        # Only runs are taken from the resort. Its lift feed lists some lifts as "scheduled" after hours and
+        # leaves others out, so lift counts stay with OnTheSnow's daily report.
+        live.pop("lo"), live.pop("lt")
         r.update(live, site=f"https://www.{domain}/the-mountain/mountain-conditions/terrain-and-lift-status.aspx")
         time.sleep(1)
     path = Path(__file__).resolve().parent.parent / "data" / "resorts.json"
