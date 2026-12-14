@@ -233,6 +233,10 @@ def main():
         if not live:
             print(f"{name}: no trail data from resort source; keeping OnTheSnow numbers")
             continue
+        if live["ro"] == 0 and (r.get("ro") or 0) > 0:
+            # Some feeds drop to zero after closing time; trust the daily report over an empty feed.
+            print(f"{name}: resort source shows 0 runs open but OnTheSnow shows {r['ro']}; keeping OnTheSnow")
+            continue
         # Only runs are taken from the resort. Lift feeds list some lifts as "scheduled" after hours and
         # leave others out, so lift counts stay with OnTheSnow's daily report.
         live.pop("lo", None), live.pop("lt", None)
