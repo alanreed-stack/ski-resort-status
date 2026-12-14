@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:23:30Z",
+ "updated": "2026-12-14T02:25:56Z",
  "source": "OnTheSnow state and province ski reports",
  "stale_states": [],
  "snowpack": {
@@ -384,7 +384,7 @@
    "rt": 28,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:18Z",
+   "src_time": "2026-12-14T02:25:45Z",
    "site": "https://www.bigbearmountainresort.com"
   },
   {
@@ -488,7 +488,7 @@
    "rt": 40,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:21Z",
+   "src_time": "2026-12-14T02:25:47Z",
    "site": "https://www.junemountain.com"
   },
   {
@@ -522,7 +522,7 @@
    "rt": 192,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:22Z",
+   "src_time": "2026-12-14T02:25:49Z",
    "site": "https://www.mammothmountain.com"
   },
   {
@@ -593,7 +593,7 @@
    "rt": 301,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:23Z",
+   "src_time": "2026-12-14T02:25:50Z",
    "site": "https://www.palisadestahoe.com"
   },
   {
@@ -638,7 +638,7 @@
    "rt": 33,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:20Z",
+   "src_time": "2026-12-14T02:25:46Z",
    "site": "https://www.bigbearmountainresort.com"
   },
   {
@@ -720,7 +720,7 @@
    "rt": 155,
    "snow": 3,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:29Z",
+   "src_time": "2026-12-14T02:25:55Z",
    "site": "https://www.arapahoebasin.com"
   },
   {
@@ -963,7 +963,7 @@
    "rt": 198,
    "snow": 15,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:16Z",
+   "src_time": "2026-12-14T02:25:42Z",
    "site": "https://www.steamboat.com"
   },
   {
@@ -1020,7 +1020,7 @@
    "rt": 172,
    "snow": 3,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:14Z",
+   "src_time": "2026-12-14T02:25:41Z",
    "site": "https://www.winterparkresort.com"
   },
   {
@@ -1655,7 +1655,7 @@
    "rt": 48,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:13:59Z",
+   "src_time": "2026-12-14T02:23:03Z",
    "site": "https://www.skiwildcat.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -2344,7 +2344,7 @@
    "rt": 130,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:13Z",
+   "src_time": "2026-12-14T02:25:40Z",
    "site": "https://www.tremblant.ca"
   },
   {
@@ -2421,7 +2421,7 @@
    "rt": 234,
    "snow": 8,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:17Z",
+   "src_time": "2026-12-14T02:25:44Z",
    "site": "https://www.deervalley.com"
   },
   {
@@ -2515,7 +2515,7 @@
    "rt": 107,
    "snow": 8,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:25Z",
+   "src_time": "2026-12-14T02:25:51Z",
    "site": "https://www.solitudemountain.com"
   },
   {
@@ -2629,7 +2629,7 @@
    "rt": 86,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:15:48Z",
+   "src_time": "2026-12-14T02:25:01Z",
    "site": "https://www.mountsnow.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -2700,7 +2700,7 @@
    "rt": 130,
    "snow": 1,
    "src": "resort",
-   "src_time": "2026-12-14T02:17:01Z",
+   "src_time": "2026-12-14T02:22:33Z",
    "site": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -2717,7 +2717,7 @@
    "rt": 123,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:12Z",
+   "src_time": "2026-12-14T02:25:38Z",
    "site": "https://www.stratton.com"
   },
   {
@@ -2734,7 +2734,7 @@
    "rt": 142,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:26Z",
+   "src_time": "2026-12-14T02:25:53Z",
    "site": "https://www.sugarbush.com"
   },
   {
@@ -2783,7 +2783,7 @@
    "rt": 86,
    "snow": 16,
    "src": "resort",
-   "src_time": "2026-12-14T02:23:27Z",
+   "src_time": "2026-12-14T02:25:54Z",
    "site": "https://www.crystalmountainresort.com"
   },
   {
@@ -2828,12 +2828,9 @@
    "base": "39",
    "lo": 5,
    "lt": 14,
-   "ro": 0,
-   "rt": 48,
-   "snow": 20,
-   "src": "resort",
-   "src_time": "2026-12-14T02:22:43Z",
-   "site": "https://www.stevenspass.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+   "ro": 14,
+   "rt": 57,
+   "snow": 20
   },
   {
    "name": "The Summit at Snoqualmie",
