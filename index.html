@@ -113,7 +113,7 @@ footer p{max-width:80ch}
 </div>
 <p class="count" id="count"></p>
 <div class="tw"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="dim" style="font-size:14px">Click a resort name for its full conditions. Tap ☆ to save a favorite. Favorites stay pinned to the top and are saved in this browser, so they stay between visits on this device.</p>
+<p class="dim" style="font-size:14px">Click a resort name for its full conditions. Tap ☆ to save a favorite. Favorites stay pinned to the top and are saved in this browser, so they stay between visits on this device.<span id="nosave" hidden> <b>This browser isn’t letting the site save anything</b> (private browsing or an in-app browser), so favorites will reset. Open the link in Safari or Chrome directly to keep them.</span></p>
 <footer>
 <p><b>About this data.</b> Figures come from each resort's daily report as aggregated by <a href="https://www.onthesnow.com/north-america/skireport">OnTheSnow</a>, refreshed automatically every hour. The time at the top shows when this copy was last updated. For mountains marked <span class="src" style="margin:0">Live</span>, the runs-open count comes straight from the resort's own website instead, which updates through the day. Resort numbers change through the day, so check the resort before you drive up. Recent snowfall is the reported total for the past 3 days; a dash means the resort didn't report it. Base depth shows a range (base to summit) where the resort gives one. Opening dates for closed resorts are the resorts' projected dates and can slip.</p>
 <p><b>Passes.</b> Epic and Ikon columns follow the 2026-27 North American partner lists (including Telluride and the Resorts of the Canadian Rockies on Epic, and Ski Big 3 on Ikon). "Ikon bonus" mountains give 2 days on the full Ikon Pass only. Day limits and blackouts vary by pass tier, so check the pass site before you go.</p>
@@ -145,10 +145,13 @@ const drawChips=()=>{rg.innerHTML=regions.map(r=>`<button class="chip" data-r="$
 const stSel=document.getElementById('st');
 const fillStates=()=>{const keep=stSel.value;stSel.innerHTML='<option value="">All states and provinces</option>'+Object.keys(ST).filter(k=>region==='All'||ST[k][1]===region).sort((a,b)=>ST[a][0].localeCompare(ST[b][0])).map(k=>`<option value="${k}">${ST[k][0]}</option>`).join('');if([...stSel.options].some(o=>o.value===keep))stSel.value=keep};
 const pct=(a,b)=>a!=null&&b?Math.round(a/b*100):null;
-let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('ski-favs')||'[]'))}catch(e){}
-const saveFav=()=>{try{localStorage.setItem('ski-favs',JSON.stringify([...fav]))}catch(e){}};
+const ck=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):null};
+const store={get(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}return v??ck(k)},set(k,v){try{localStorage.setItem(k,v)}catch(e){}try{document.cookie=k+'='+encodeURIComponent(v)+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}}};
+let canSave=false;try{localStorage.setItem('ski-test','1');canSave=localStorage.getItem('ski-test')==='1'}catch(e){}
+let fav=new Set();try{fav=new Set(JSON.parse(store.get('ski-favs')||'[]'))}catch(e){}
+const saveFav=()=>store.set('ski-favs',JSON.stringify([...fav]));
 const key=r=>r.st+':'+r.name;
-let favOnly=false,sk='name',dir=1;
+let favOnly=store.get('ski-favonly')==='1'&&fav.size>0,sk='name',dir=1;
 try{const s=JSON.parse(localStorage.getItem('ski-sort')||'null');if(s){sk=s.k;dir=s.d}}catch(e){}
 const COLS=[['fav','★',''],['name','Resort',''],['st','State / prov.',''],['s','Status',''],['pass','Pass',''],['base','Base','r'],['snow','New snow (3 days)','r'],['lifts','Lifts open','r'],['runs','Runs open','r']];
 const val={name:r=>r.name.toLowerCase(),st:r=>ST[r.st][0],s:r=>({O:0,W:1,C:2})[r.s],base:r=>r.bm,snow:r=>r.snow,lifts:r=>pct(r.lo,r.lt),runs:r=>pct(r.ro,r.rt),pass:r=>r.pass?({E:'a',I:'b',B:'c'})[r.pass]:null,fav:r=>fav.has(key(r))?0:1};
@@ -194,10 +197,12 @@ document.getElementById('count').textContent=`${L.length} resort${L.length===1?'
 document.getElementById('rows').innerHTML=L.length?L.map(row).join(''):`<tr><td colspan="9" class="empty">${favOnly&&!fav.size?'No favorites yet. Tap ☆ next to a resort to add one.':'No resorts match. Try clearing the search or picking another region.'}</td></tr>`};
 head.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(sk===k)dir=-dir;else{sk=k;dir=['base','snow','lifts','runs'].includes(k)?-1:1}try{localStorage.setItem('ski-sort',JSON.stringify({k:sk,d:dir}))}catch(e){}drawHead();render()});
 document.getElementById('rows').addEventListener('click',e=>{const nb=e.target.closest('.nb');if(nb){const k=nb.dataset.o;opened.has(k)?opened.delete(k):opened.add(k);render();return}const b=e.target.closest('.star');if(!b)return;const k=b.dataset.f;fav.has(k)?fav.delete(k):fav.add(k);saveFav();render()});
-fo.addEventListener('click',()=>{favOnly=!favOnly;fo.setAttribute('aria-pressed',favOnly);render()});
+fo.setAttribute('aria-pressed',favOnly);
+fo.addEventListener('click',()=>{favOnly=!favOnly;store.set('ski-favonly',favOnly?'1':'0');fo.setAttribute('aria-pressed',favOnly);render()});
 rg.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;region=b.dataset.r;try{localStorage.setItem('ski-region',region)}catch(e){}drawChips();fillStates();render()});
 [q,stSel,stat,ps].forEach(el=>el.addEventListener('input',render));
 drawHead();
+if(!canSave)document.getElementById('nosave').hidden=false;
 drawChips();fillStates();render();
 };
 const FALLBACK={
