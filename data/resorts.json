@@ -1,22 +1,23 @@
 {
- "updated": "2026-12-17T11:03:18Z",
+ "updated": "2026-12-17T17:16:10Z",
  "source": "OnTheSnow state and province ski reports",
  "stale_states": [],
  "snowpack": {
-  "CO": 33,
-  "UT": 105,
-  "WY": 36,
+  "CO": 30,
+  "UT": 104,
+  "WY": 29,
   "MT": 58,
   "ID": 42,
-  "NM": 39,
-  "CA": 59,
-  "WA": 45,
-  "OR": 39,
-  "VT": 66,
-  "NH": 65,
-  "ME": 79,
-  "NY": 77,
-  "AB": 26,
+  "NM": 44,
+  "CA": 80,
+  "WA": 32,
+  "OR": 87,
+  "VT": 65,
+  "NH": 91,
+  "ME": 101,
+  "NY": 106,
+  "BC": 16,
+  "AB": 30,
   "QC": 1
  },
  "resorts": [
@@ -27,12 +28,12 @@
    "slug": "banff-sunshine",
    "fc": 15,
    "s": "O",
-   "base": "39",
+   "base": "37",
    "lo": 10,
    "lt": 12,
-   "ro": 70,
+   "ro": 71,
    "rt": 140,
-   "snow": 2
+   "snow": 1
   },
   {
    "name": "Castle Mountain",
@@ -58,7 +59,7 @@
    "base": "25",
    "lo": 12,
    "lt": 13,
-   "ro": 33,
+   "ro": 40,
    "rt": 171,
    "snow": 0.8
   },
@@ -74,7 +75,7 @@
    "lt": 7,
    "ro": 36,
    "rt": 91,
-   "snow": 2
+   "snow": 1
   },
   {
    "name": "Mt. Norquay",
@@ -97,7 +98,7 @@
    "slug": "nakiska-ski-area",
    "fc": 11,
    "s": "O",
-   "base": "21-22",
+   "base": "20-20",
    "lo": 3,
    "lt": 6,
    "ro": 8,
@@ -111,7 +112,7 @@
    "slug": "winsport",
    "fc": 0.1,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 19"
   },
   {
    "name": "Apex Mountain",
@@ -134,7 +135,7 @@
    "lt": 4,
    "ro": 11,
    "rt": 40,
-   "snow": 9
+   "snow": 10
   },
   {
    "name": "Big White",
@@ -143,12 +144,12 @@
    "slug": "big-white",
    "fc": 6,
    "s": "O",
-   "base": "36",
+   "base": "35",
    "lo": 5,
    "lt": 16,
    "ro": 9,
    "rt": 119,
-   "snow": 4
+   "snow": 3
   },
   {
    "name": "Cypress Mountain",
@@ -156,8 +157,13 @@
    "pass": "I",
    "slug": "cypress-mountain",
    "fc": 25,
-   "s": "C",
-   "opens": "Dec 18"
+   "s": "O",
+   "base": "28",
+   "lo": 1,
+   "lt": 6,
+   "ro": 2,
+   "rt": 61,
+   "snow": 9
   },
   {
    "name": "Fernie Alpine",
@@ -166,12 +172,12 @@
    "slug": "fernie-alpine",
    "fc": 11,
    "s": "O",
-   "base": "30",
-   "lo": 4,
+   "base": "28",
+   "lo": 5,
    "lt": 10,
-   "ro": 28,
+   "ro": 30,
    "rt": 145,
-   "snow": 9
+   "snow": 11
   },
   {
    "name": "Grouse Mountain",
@@ -248,7 +254,7 @@
    "slug": "mt-washington-alpine-resort",
    "fc": 27,
    "s": "O",
-   "base": "19",
+   "base": "21",
    "lo": 7,
    "lt": 10,
    "ro": 8,
@@ -262,12 +268,12 @@
    "slug": "panorama-mountain",
    "fc": 5,
    "s": "O",
-   "base": "6-17",
+   "base": "7-17",
    "lo": 9,
    "lt": 11,
-   "ro": 21,
+   "ro": 22,
    "rt": 144,
-   "snow": 0.8
+   "snow": 2
   },
   {
    "name": "Powder King",
@@ -276,12 +282,12 @@
    "slug": "powder-king",
    "fc": 4,
    "s": "O",
-   "base": "30-69",
+   "base": "33-73",
    "lo": 2,
    "lt": 3,
    "ro": 32,
    "rt": 38,
-   "snow": null
+   "snow": 15
   },
   {
    "name": "Red Mountain",
@@ -290,12 +296,12 @@
    "slug": "red-resort",
    "fc": 4,
    "s": "O",
-   "base": "32",
+   "base": "33",
    "lo": 5,
    "lt": 8,
    "ro": 78,
    "rt": 111,
-   "snow": 6
+   "snow": 4
   },
   {
    "name": "Revelstoke",
@@ -304,7 +310,7 @@
    "slug": "revelstoke-mountain",
    "fc": 15,
    "s": "O",
-   "base": "44",
+   "base": "43",
    "lo": 3,
    "lt": 5,
    "ro": 20,
@@ -327,12 +333,12 @@
    "slug": "silver-star",
    "fc": 2,
    "s": "O",
-   "base": "30",
+   "base": "31",
    "lo": 4,
    "lt": 10,
-   "ro": 42,
+   "ro": 45,
    "rt": 133,
-   "snow": 2
+   "snow": 4
   },
   {
    "name": "Sun Peaks",
@@ -341,8 +347,8 @@
    "slug": "sun-peaks",
    "fc": 2,
    "s": "O",
-   "base": "33",
-   "lo": 12,
+   "base": "34",
+   "lo": 13,
    "lt": 13,
    "ro": 60,
    "rt": 144,
@@ -358,11 +364,11 @@
    "base": "56",
    "lo": 14,
    "lt": 26,
-   "ro": 142,
+   "ro": 161,
    "rt": 296,
-   "snow": 7,
+   "snow": 9,
    "src": "resort",
-   "src_time": "2026-12-17T10:54:36Z",
+   "src_time": "2026-12-17T17:07:51Z",
    "site": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -372,7 +378,7 @@
    "slug": "whitewater",
    "fc": 17,
    "s": "O",
-   "base": "46",
+   "base": "44",
    "lo": 4,
    "lt": 5,
    "ro": null,
@@ -389,11 +395,11 @@
    "base": "12-18",
    "lo": null,
    "lt": 7,
-   "ro": 11,
+   "ro": 13,
    "rt": 28,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:06Z",
+   "src_time": "2026-12-17T17:15:58Z",
    "site": "https://www.bigbearmountainresort.com"
   },
   {
@@ -460,13 +466,13 @@
    "fc": null,
    "s": "O",
    "base": "14-21",
-   "lo": 16,
+   "lo": 17,
    "lt": 27,
    "ro": 69,
    "rt": 113,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T11:01:10Z",
+   "src_time": "2026-12-17T17:12:01Z",
    "site": "https://www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -497,7 +503,7 @@
    "rt": 40,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:08Z",
+   "src_time": "2026-12-17T17:16:01Z",
    "site": "https://www.junemountain.com"
   },
   {
@@ -514,7 +520,7 @@
    "rt": 111,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T10:55:03Z",
+   "src_time": "2026-12-17T17:14:07Z",
    "site": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -531,7 +537,7 @@
    "rt": 192,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:10Z",
+   "src_time": "2026-12-17T17:16:02Z",
    "site": "https://www.mammothmountain.com"
   },
   {
@@ -569,7 +575,7 @@
    "slug": "mount-shasta-board-ski-park",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Northstar California",
@@ -585,7 +591,7 @@
    "rt": 108,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T10:53:17Z",
+   "src_time": "2026-12-17T17:15:00Z",
    "site": "https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -595,14 +601,14 @@
    "slug": "palisades-tahoe",
    "fc": null,
    "s": "O",
-   "base": "20-31",
-   "lo": 19,
+   "base": "19-31",
+   "lo": 20,
    "lt": 39,
-   "ro": 111,
+   "ro": 115,
    "rt": 301,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:11Z",
+   "src_time": "2026-12-17T17:16:04Z",
    "site": "https://www.palisadestahoe.com"
   },
   {
@@ -615,7 +621,7 @@
    "base": "20-26",
    "lo": 5,
    "lt": 14,
-   "ro": 28,
+   "ro": 29,
    "rt": 49,
    "snow": null
   },
@@ -647,7 +653,7 @@
    "rt": 33,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:07Z",
+   "src_time": "2026-12-17T17:15:59Z",
    "site": "https://www.bigbearmountainresort.com"
   },
   {
@@ -685,7 +691,7 @@
    "slug": "sugar-bowl-resort",
    "fc": null,
    "s": "O",
-   "base": "31-40",
+   "base": "29-38",
    "lo": 8,
    "lt": 12,
    "ro": 101,
@@ -725,11 +731,11 @@
    "base": "23",
    "lo": 4,
    "lt": 9,
-   "ro": 9,
+   "ro": 10,
    "rt": 155,
-   "snow": 10,
+   "snow": 9,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:17Z",
+   "src_time": "2026-12-17T17:16:09Z",
    "site": "https://www.arapahoebasin.com"
   },
   {
@@ -760,7 +766,7 @@
    "rt": 182,
    "snow": 6,
    "src": "resort",
-   "src_time": "2026-12-17T10:57:57Z",
+   "src_time": "2026-12-17T17:11:18Z",
    "site": "https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -775,9 +781,9 @@
    "lt": 35,
    "ro": 38,
    "rt": 226,
-   "snow": 4,
+   "snow": 3,
    "src": "resort",
-   "src_time": "2026-12-17T10:57:21Z",
+   "src_time": "2026-12-17T17:07:40Z",
    "site": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -792,7 +798,7 @@
    "lt": 5,
    "ro": 41,
    "rt": 64,
-   "snow": 4
+   "snow": 3
   },
   {
    "name": "Copper Mountain",
@@ -801,12 +807,12 @@
    "slug": "copper-mountain-resort",
    "fc": null,
    "s": "O",
-   "base": "25",
+   "base": "24",
    "lo": 13,
    "lt": 24,
-   "ro": 34,
+   "ro": 41,
    "rt": 150,
-   "snow": 6
+   "snow": 5
   },
   {
    "name": "Crested Butte",
@@ -820,9 +826,9 @@
    "lt": 15,
    "ro": 25,
    "rt": 168,
-   "snow": 3,
+   "snow": 2,
    "src": "resort",
-   "src_time": "2026-12-17T10:59:49Z",
+   "src_time": "2026-12-17T17:06:42Z",
    "site": "https://www.skicb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
   },
   {
@@ -832,7 +838,7 @@
    "slug": "echo-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Eldora",
@@ -856,11 +862,11 @@
    "fc": null,
    "s": "O",
    "base": "19",
-   "lo": 3,
+   "lo": 4,
    "lt": 6,
    "ro": 7,
    "rt": 45,
-   "snow": 3
+   "snow": 2
   },
   {
    "name": "Howelsen Hill",
@@ -886,11 +892,11 @@
    "base": "18",
    "lo": 14,
    "lt": 21,
-   "ro": 32,
+   "ro": 36,
    "rt": 144,
-   "snow": 9,
+   "snow": 7,
    "src": "resort",
-   "src_time": "2026-12-17T11:00:49Z",
+   "src_time": "2026-12-17T17:15:22Z",
    "site": "https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -905,7 +911,7 @@
    "lt": 10,
    "ro": 13,
    "rt": 94,
-   "snow": 6
+   "snow": 5
   },
   {
    "name": "Monarch Mountain",
@@ -914,7 +920,7 @@
    "slug": "monarch-mountain",
    "fc": null,
    "s": "O",
-   "base": "25",
+   "base": "24",
    "lo": 6,
    "lt": 9,
    "ro": 61,
@@ -928,12 +934,12 @@
    "slug": "powderhorn",
    "fc": null,
    "s": "O",
-   "base": "21",
+   "base": "20",
    "lo": 1,
    "lt": 5,
-   "ro": 2,
+   "ro": 5,
    "rt": 54,
-   "snow": 8
+   "snow": 7
   },
   {
    "name": "Purgatory",
@@ -942,10 +948,10 @@
    "slug": "durango-mountain-resort",
    "fc": null,
    "s": "O",
-   "base": "24",
-   "lo": 7,
+   "base": "22-26",
+   "lo": 9,
    "lt": 12,
-   "ro": 83,
+   "ro": 84,
    "rt": 114,
    "snow": null
   },
@@ -965,14 +971,14 @@
    "slug": "steamboat",
    "fc": null,
    "s": "O",
-   "base": "23-41",
+   "base": "22-39",
    "lo": 14,
    "lt": 23,
    "ro": 42,
    "rt": 198,
    "snow": 14,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:03Z",
+   "src_time": "2026-12-17T17:15:55Z",
    "site": "https://www.steamboat.com"
   },
   {
@@ -1001,7 +1007,7 @@
    "lt": 17,
    "ro": 15,
    "rt": 149,
-   "snow": 3
+   "snow": 2
   },
   {
    "name": "Vail",
@@ -1010,14 +1016,14 @@
    "slug": "vail",
    "fc": null,
    "s": "O",
-   "base": "30",
-   "lo": 13,
+   "base": "26",
+   "lo": 15,
    "lt": 33,
    "ro": 113,
    "rt": 277,
    "snow": 9,
    "src": "resort",
-   "src_time": "2026-12-17T11:02:04Z",
+   "src_time": "2026-12-17T17:10:50Z",
    "site": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -1027,14 +1033,14 @@
    "slug": "winter-park-resort",
    "fc": null,
    "s": "O",
-   "base": "22",
-   "lo": 12,
+   "base": "22-25",
+   "lo": 13,
    "lt": 24,
-   "ro": 32,
+   "ro": 41,
    "rt": 172,
-   "snow": 10,
+   "snow": 9,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:02Z",
+   "src_time": "2026-12-17T17:15:54Z",
    "site": "https://www.winterparkresort.com"
   },
   {
@@ -1063,7 +1069,7 @@
    "lt": 10,
    "ro": 26,
    "rt": 92,
-   "snow": 5
+   "snow": 1
   },
   {
    "name": "Brundage",
@@ -1072,12 +1078,12 @@
    "slug": "brundage-mountain-resort",
    "fc": 13,
    "s": "O",
-   "base": "27-39",
+   "base": "28-39",
    "lo": 6,
    "lt": 6,
    "ro": 47,
    "rt": 69,
-   "snow": 11
+   "snow": 4
   },
   {
    "name": "Kelly Canyon",
@@ -1100,12 +1106,12 @@
    "slug": "lookout-pass-ski-area",
    "fc": 20,
    "s": "O",
-   "base": "8-20",
+   "base": "9-21",
    "lo": 4,
    "lt": 5,
-   "ro": 41,
+   "ro": 42,
    "rt": 59,
-   "snow": 6
+   "snow": 15
   },
   {
    "name": "Magic Mountain",
@@ -1128,7 +1134,7 @@
    "slug": "pebble-creek-ski-area",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Pomerelle",
@@ -1156,7 +1162,7 @@
    "lt": 10,
    "ro": 40,
    "rt": 92,
-   "snow": null
+   "snow": 8
   },
   {
    "name": "Silver Mountain",
@@ -1164,13 +1170,13 @@
    "pass": "",
    "slug": "silver-mountain",
    "fc": 22,
-   "s": "W",
-   "base": "26",
-   "lo": 0,
+   "s": "O",
+   "base": "30",
+   "lo": 3,
    "lt": 7,
-   "ro": 0,
+   "ro": 6,
    "rt": 81,
-   "snow": 4
+   "snow": 6
   },
   {
    "name": "Soldier Mountain",
@@ -1179,7 +1185,7 @@
    "slug": "soldier-mountain-ski-area",
    "fc": 1,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Sun Valley",
@@ -1207,7 +1213,7 @@
    "lt": 7,
    "ro": 23,
    "rt": 59,
-   "snow": 6
+   "snow": 4
   },
   {
    "name": "Big Moose Mountain",
@@ -1234,7 +1240,7 @@
    "slug": "camden-snow-bowl",
    "fc": 0,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Lost Valley",
@@ -1243,7 +1249,7 @@
    "slug": "lost-valley",
    "fc": null,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Mt. Abram",
@@ -1252,7 +1258,7 @@
    "slug": "mt-abram-ski-resort",
    "fc": null,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Mt. Jefferson",
@@ -1270,7 +1276,7 @@
    "slug": "new-hermon-mountain",
    "fc": 0.1,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Pleasant Mountain",
@@ -1279,7 +1285,7 @@
    "slug": "pleasant-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Saddleback Inc.",
@@ -1293,7 +1299,7 @@
    "lt": 6,
    "ro": 4,
    "rt": 68,
-   "snow": null
+   "snow": 18
   },
   {
    "name": "Sugarloaf",
@@ -1302,12 +1308,12 @@
    "slug": "sugarloaf",
    "fc": 0.6,
    "s": "O",
-   "base": "10-24",
+   "base": "16-30",
    "lo": 4,
    "lt": 15,
-   "ro": 10,
+   "ro": 12,
    "rt": 176,
-   "snow": null
+   "snow": 14
   },
   {
    "name": "Sunday River",
@@ -1321,7 +1327,7 @@
    "lt": 19,
    "ro": 27,
    "rt": 140,
-   "snow": null
+   "snow": 12
   },
   {
    "name": "Big Sky",
@@ -1330,12 +1336,12 @@
    "slug": "big-sky-resort",
    "fc": 2,
    "s": "O",
-   "base": "36",
-   "lo": null,
+   "base": "33",
+   "lo": 24,
    "lt": 40,
    "ro": 218,
    "rt": 320,
-   "snow": 12
+   "snow": 7
   },
   {
    "name": "Blacktail Mountain",
@@ -1358,12 +1364,12 @@
    "slug": "bridger-bowl",
    "fc": 5,
    "s": "O",
-   "base": "31",
+   "base": "29",
    "lo": 8,
    "lt": 11,
    "ro": null,
    "rt": 105,
-   "snow": 6
+   "snow": 4
   },
   {
    "name": "Discovery",
@@ -1377,7 +1383,7 @@
    "lt": 8,
    "ro": 0,
    "rt": 74,
-   "snow": 3
+   "snow": null
   },
   {
    "name": "Great Divide",
@@ -1399,13 +1405,13 @@
    "pass": "",
    "slug": "lost-trail-powder-mtn",
    "fc": 10,
-   "s": "W",
-   "base": "16-25",
-   "lo": 0,
+   "s": "O",
+   "base": "18-26",
+   "lo": 2,
    "lt": 5,
-   "ro": 0,
+   "ro": 21,
    "rt": 69,
-   "snow": 2
+   "snow": 1
   },
   {
    "name": "Maverick Mountain",
@@ -1440,7 +1446,7 @@
    "base": "9",
    "lo": 4,
    "lt": 7,
-   "ro": 12,
+   "ro": 11,
    "rt": 70,
    "snow": 3
   },
@@ -1474,7 +1480,7 @@
    "lt": 14,
    "ro": 66,
    "rt": 111,
-   "snow": 10
+   "snow": 3
   },
   {
    "name": "Attitash",
@@ -1497,7 +1503,7 @@
    "lt": 5,
    "ro": 5,
    "rt": 68,
-   "snow": null
+   "snow": 10
   },
   {
    "name": "Bretton Woods",
@@ -1509,7 +1515,7 @@
    "base": "18-24",
    "lo": 3,
    "lt": 8,
-   "ro": 6,
+   "ro": 8,
    "rt": 100,
    "snow": null
   },
@@ -1548,7 +1554,7 @@
    "slug": "crotched-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 20"
   },
   {
    "name": "Dartmouth Skiway",
@@ -1566,7 +1572,7 @@
    "slug": "gunstock",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "King Pine",
@@ -1575,7 +1581,7 @@
    "slug": "king-pine",
    "fc": null,
    "s": "C",
-   "opens": "Dec 17"
+   "opens": "Dec 21"
   },
   {
    "name": "Loon Mountain",
@@ -1584,12 +1590,12 @@
    "slug": "loon-mountain",
    "fc": null,
    "s": "O",
-   "base": "12-18",
+   "base": "12-24",
    "lo": 3,
    "lt": 14,
-   "ro": 16,
+   "ro": 17,
    "rt": 73,
-   "snow": null
+   "snow": 9
   },
   {
    "name": "Mount Sunapee",
@@ -1612,7 +1618,7 @@
    "slug": "pats-peak",
    "fc": null,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Ragged",
@@ -1635,7 +1641,7 @@
    "slug": "tenney-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Waterville Valley",
@@ -1643,13 +1649,13 @@
    "pass": "",
    "slug": "waterville-valley",
    "fc": null,
-   "s": "W",
+   "s": "O",
    "base": "30-35",
-   "lo": 0,
+   "lo": 3,
    "lt": 10,
-   "ro": 0,
+   "ro": 14,
    "rt": 62,
-   "snow": null
+   "snow": 6
   },
   {
    "name": "Whaleback Mountain",
@@ -1674,7 +1680,7 @@
    "rt": 48,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T10:54:05Z",
+   "src_time": "2026-12-17T17:12:12Z",
    "site": "https://www.skiwildcat.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -1689,7 +1695,7 @@
    "lt": 8,
    "ro": 8,
    "rt": 95,
-   "snow": 2
+   "snow": null
   },
   {
    "name": "Enchanted Forest",
@@ -1724,7 +1730,7 @@
    "base": "10-16",
    "lo": 5,
    "lt": 7,
-   "ro": 14,
+   "ro": 15,
    "rt": 64,
    "snow": null
   },
@@ -1749,7 +1755,7 @@
    "slug": "sipapu-ski-and-summer-resort",
    "fc": null,
    "s": "O",
-   "base": "16",
+   "base": "16-12",
    "lo": 4,
    "lt": 6,
    "ro": 9,
@@ -1794,7 +1800,7 @@
    "base": "27",
    "lo": 9,
    "lt": 13,
-   "ro": 25,
+   "ro": 31,
    "rt": 113,
    "snow": 2
   },
@@ -1819,7 +1825,7 @@
    "slug": "brantling-ski-slopes",
    "fc": 0.6,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Bristol Mountain",
@@ -1837,7 +1843,7 @@
    "slug": "buffalo-ski-club-ski-area",
    "fc": 0.6,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 31"
   },
   {
    "name": "Catamount",
@@ -1846,7 +1852,7 @@
    "slug": "catamount-ski-ride-area",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Dry Hill",
@@ -1855,7 +1861,7 @@
    "slug": "dry-hill-ski-area",
    "fc": 0.3,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Gore Mountain",
@@ -1887,7 +1893,7 @@
    "slug": "holiday-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Holiday Valley",
@@ -1896,7 +1902,7 @@
    "slug": "holiday-valley",
    "fc": 2,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Holimont",
@@ -1905,7 +1911,7 @@
    "slug": "holimont-ski-area",
    "fc": 2,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Hunt Hollow Ski Club",
@@ -1914,7 +1920,7 @@
    "slug": "hunt-hollow-ski-club",
    "fc": 0.1,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Hunter Mountain",
@@ -1923,7 +1929,7 @@
    "slug": "hunter-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 12"
+   "opens": "Dec 19"
   },
   {
    "name": "Kissing Bridge",
@@ -1941,7 +1947,7 @@
    "slug": "labrador-mt",
    "fc": 0.2,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Maple Ski Ridge",
@@ -1950,7 +1956,7 @@
    "slug": "maple-ski-ridge",
    "fc": null,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "McCauley Mountain Ski Center",
@@ -1959,7 +1965,7 @@
    "slug": "mccauley-mountain-ski-center",
    "fc": 1,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Mount Peter",
@@ -1968,7 +1974,7 @@
    "slug": "mount-peter-ski-area",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Oak Mountain",
@@ -1986,7 +1992,7 @@
    "slug": "peekn-peak",
    "fc": 1,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Plattekill Mountain",
@@ -2013,7 +2019,7 @@
    "slug": "snow-ridge",
    "fc": 1,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Song Mountain",
@@ -2022,7 +2028,7 @@
    "slug": "song-mountain",
    "fc": 0.3,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Swain",
@@ -2031,7 +2037,7 @@
    "slug": "swain",
    "fc": 0.4,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 26"
   },
   {
    "name": "Thunder Ridge",
@@ -2049,7 +2055,7 @@
    "slug": "titus-mountain",
    "fc": 0.8,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "West Mountain",
@@ -2070,9 +2076,9 @@
    "base": "10-30",
    "lo": 3,
    "lt": 11,
-   "ro": 7,
+   "ro": 12,
    "rt": 97,
-   "snow": 1
+   "snow": 2
   },
   {
    "name": "Willard Mountain",
@@ -2081,7 +2087,7 @@
    "slug": "willard-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 16"
+   "opens": "Dec 26"
   },
   {
    "name": "Windham Mountain",
@@ -2113,7 +2119,7 @@
    "lt": 3,
    "ro": 0,
    "rt": 21,
-   "snow": 15
+   "snow": null
   },
   {
    "name": "Cooper Spur",
@@ -2131,7 +2137,7 @@
    "slug": "hoodoo-ski-area",
    "fc": 8,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Mt. Ashland",
@@ -2140,7 +2146,7 @@
    "slug": "mount-ashland",
    "fc": 0,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Mt. Bachelor",
@@ -2149,12 +2155,12 @@
    "slug": "mt-bachelor",
    "fc": 15,
    "s": "O",
-   "base": "23",
-   "lo": 3,
+   "base": "26",
+   "lo": 4,
    "lt": 12,
-   "ro": 34,
+   "ro": 43,
    "rt": 111,
-   "snow": 5
+   "snow": 7
   },
   {
    "name": "Mt. Hood Meadows",
@@ -2163,12 +2169,12 @@
    "slug": "mt-hood-meadows",
    "fc": 38,
    "s": "O",
-   "base": "24",
+   "base": "26",
    "lo": 5,
    "lt": 12,
    "ro": 10,
    "rt": 87,
-   "snow": 8
+   "snow": 5
   },
   {
    "name": "Mt. Hood Skibowl",
@@ -2177,7 +2183,7 @@
    "slug": "mt-hood-ski-bowl",
    "fc": 15,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Timberline Lodge",
@@ -2199,8 +2205,13 @@
    "pass": "",
    "slug": "willamette-pass",
    "fc": 0.4,
-   "s": "C",
-   "opens": "Dec 17"
+   "s": "O",
+   "base": "",
+   "lo": 3,
+   "lt": 6,
+   "ro": 4,
+   "rt": 30,
+   "snow": null
   },
   {
    "name": "Bromont, montagne d’expériences",
@@ -2223,7 +2234,7 @@
    "slug": "camp-fortune",
    "fc": 3,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 19"
   },
   {
    "name": "Le Massif de Charlevoix",
@@ -2246,7 +2257,7 @@
    "slug": "massif-du-sud",
    "fc": 4,
    "s": "C",
-   "opens": "Dec 19"
+   "opens": "Dec 18"
   },
   {
    "name": "Mont Blanc",
@@ -2254,11 +2265,11 @@
    "pass": "",
    "slug": "mont-blanc",
    "fc": 2,
-   "s": "O",
+   "s": "W",
    "base": "8",
-   "lo": 3,
+   "lo": 0,
    "lt": 7,
-   "ro": 40,
+   "ro": 0,
    "rt": 42,
    "snow": null
   },
@@ -2269,7 +2280,7 @@
    "slug": "mont-cascades",
    "fc": 2,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 19"
   },
   {
    "name": "Mont Orford",
@@ -2291,11 +2302,11 @@
    "pass": "",
    "slug": "mont-saint-sauveur",
    "fc": 2,
-   "s": "W",
+   "s": "O",
    "base": "6",
-   "lo": 0,
+   "lo": 2,
    "lt": 9,
-   "ro": 0,
+   "ro": 2,
    "rt": 42,
    "snow": null
   },
@@ -2315,7 +2326,7 @@
    "slug": "mont-ste-marie",
    "fc": 4,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Mont Sutton",
@@ -2333,7 +2344,7 @@
    "slug": "owls-head",
    "fc": 0.5,
    "s": "C",
-   "opens": "Dec 12"
+   "opens": "Dec 26"
   },
   {
    "name": "Stoneham",
@@ -2363,7 +2374,7 @@
    "rt": 130,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:00Z",
+   "src_time": "2026-12-17T17:15:52Z",
    "site": "https://www.tremblant.ca"
   },
   {
@@ -2373,7 +2384,7 @@
    "slug": "vorlage",
    "fc": 2,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 19"
   },
   {
    "name": "Alta",
@@ -2382,12 +2393,12 @@
    "slug": "alta-ski-area",
    "fc": null,
    "s": "O",
-   "base": "61",
+   "base": "59",
    "lo": 5,
    "lt": 8,
-   "ro": 107,
+   "ro": 108,
    "rt": 118,
-   "snow": 13
+   "snow": 8
   },
   {
    "name": "Beaver Mountain",
@@ -2396,12 +2407,12 @@
    "slug": "beaver-mountain",
    "fc": null,
    "s": "O",
-   "base": "41",
+   "base": "39",
    "lo": 5,
    "lt": 6,
    "ro": 46,
    "rt": 48,
-   "snow": 11
+   "snow": 7
   },
   {
    "name": "Brian Head",
@@ -2410,7 +2421,7 @@
    "slug": "brian-head-resort",
    "fc": null,
    "s": "O",
-   "base": "28",
+   "base": "27",
    "lo": 7,
    "lt": 11,
    "ro": null,
@@ -2429,7 +2440,7 @@
    "lt": 9,
    "ro": 64,
    "rt": 67,
-   "snow": 10
+   "snow": 8
   },
   {
    "name": "Deer Valley",
@@ -2439,13 +2450,13 @@
    "fc": null,
    "s": "O",
    "base": "29",
-   "lo": 12,
+   "lo": 14,
    "lt": 32,
-   "ro": 56,
+   "ro": 60,
    "rt": 234,
-   "snow": 6,
+   "snow": 5,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:05Z",
+   "src_time": "2026-12-17T17:15:57Z",
    "site": "https://www.deervalley.com"
   },
   {
@@ -2476,11 +2487,11 @@
    "base": "33",
    "lo": 21,
    "lt": 41,
-   "ro": 99,
+   "ro": 97,
    "rt": 349,
-   "snow": 5,
+   "snow": 3,
    "src": "resort",
-   "src_time": "2026-12-17T10:55:20Z",
+   "src_time": "2026-12-17T17:12:09Z",
    "site": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -2495,7 +2506,7 @@
    "lt": 8,
    "ro": 45,
    "rt": 152,
-   "snow": 7
+   "snow": 2
   },
   {
    "name": "Snowbasin",
@@ -2509,7 +2520,7 @@
    "lt": 13,
    "ro": 60,
    "rt": 114,
-   "snow": 3
+   "snow": 2
   },
   {
    "name": "Snowbird",
@@ -2521,9 +2532,9 @@
    "base": "56",
    "lo": 8,
    "lt": 14,
-   "ro": 96,
+   "ro": 116,
    "rt": 149,
-   "snow": 10
+   "snow": 5
   },
   {
    "name": "Solitude",
@@ -2535,11 +2546,11 @@
    "base": "40",
    "lo": 6,
    "lt": 8,
-   "ro": 59,
+   "ro": 61,
    "rt": 107,
-   "snow": 4,
+   "snow": 3,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:13Z",
+   "src_time": "2026-12-17T17:16:05Z",
    "site": "https://www.solitudemountain.com"
   },
   {
@@ -2577,7 +2588,7 @@
    "slug": "bromley-mountain",
    "fc": null,
    "s": "C",
-   "opens": "Dec 18"
+   "opens": "Dec 26"
   },
   {
    "name": "Burke Mountain",
@@ -2605,7 +2616,7 @@
    "lt": 9,
    "ro": 5,
    "rt": 82,
-   "snow": null
+   "snow": 6
   },
   {
    "name": "Killington",
@@ -2614,12 +2625,12 @@
    "slug": "killington-resort",
    "fc": 0.3,
    "s": "O",
-   "base": "16-24",
+   "base": "20-30",
    "lo": 6,
    "lt": 20,
-   "ro": 20,
+   "ro": 19,
    "rt": 155,
-   "snow": null
+   "snow": 9
   },
   {
    "name": "Mad River Glen",
@@ -2636,8 +2647,13 @@
    "pass": "",
    "slug": "magic-mountain",
    "fc": null,
-   "s": "C",
-   "opens": "Dec 18"
+   "s": "W",
+   "base": "",
+   "lo": 0,
+   "lt": 5,
+   "ro": 0,
+   "rt": 50,
+   "snow": 4
   },
   {
    "name": "Mount Snow",
@@ -2649,11 +2665,11 @@
    "base": "15",
    "lo": 1,
    "lt": 18,
-   "ro": 6,
+   "ro": 5,
    "rt": 86,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T10:57:19Z",
+   "src_time": "2026-12-17T17:07:02Z",
    "site": "https://www.mountsnow.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -2670,7 +2686,7 @@
    "rt": 130,
    "snow": null,
    "src": "resort",
-   "src_time": "2026-12-17T10:59:24Z",
+   "src_time": "2026-12-17T17:08:13Z",
    "site": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
   },
   {
@@ -2680,12 +2696,12 @@
    "slug": "pico-mountain-at-killington",
    "fc": 0.3,
    "s": "O",
-   "base": "16-24",
+   "base": "20-30",
    "lo": 1,
    "lt": 6,
    "ro": 2,
    "rt": 58,
-   "snow": null
+   "snow": 9
   },
   {
    "name": "Saskadena Six",
@@ -2708,7 +2724,7 @@
    "lt": 8,
    "ro": 2,
    "rt": 78,
-   "snow": null
+   "snow": 7
   },
   {
    "name": "Stowe Mountain",
@@ -2718,13 +2734,13 @@
    "fc": 0.7,
    "s": "O",
    "base": "8-20",
-   "lo": 5,
+   "lo": 4,
    "lt": 12,
-   "ro": 14,
+   "ro": 13,
    "rt": 130,
-   "snow": null,
+   "snow": 2,
    "src": "resort",
-   "src_time": "2026-12-17T10:52:51Z",
+   "src_time": "2026-12-17T17:14:27Z",
    "site": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
   },
   {
@@ -2739,9 +2755,9 @@
    "lt": 14,
    "ro": 0,
    "rt": 123,
-   "snow": null,
+   "snow": 4,
    "src": "resort",
-   "src_time": "2026-12-17T11:02:59Z",
+   "src_time": "2026-12-17T17:15:50Z",
    "site": "https://www.stratton.com"
   },
   {
@@ -2754,11 +2770,11 @@
    "base": "6-18",
    "lo": 2,
    "lt": 16,
-   "ro": 6,
+   "ro": 7,
    "rt": 142,
-   "snow": null,
+   "snow": 2,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:14Z",
+   "src_time": "2026-12-17T17:16:06Z",
    "site": "https://www.sugarbush.com"
   },
   {
@@ -2773,7 +2789,7 @@
    "lt": 7,
    "ro": 0,
    "rt": 90,
-   "snow": 10
+   "snow": 3
   },
   {
    "name": "Alpental",
@@ -2792,11 +2808,11 @@
    "fc": 15,
    "s": "O",
    "base": "14-21",
-   "lo": null,
+   "lo": 4,
    "lt": 4,
-   "ro": null,
+   "ro": 26,
    "rt": 26,
-   "snow": 8
+   "snow": 4
   },
   {
    "name": "Crystal Mountain",
@@ -2805,14 +2821,14 @@
    "slug": "crystal-mountain-wa",
    "fc": 27,
    "s": "O",
-   "base": "19-45",
-   "lo": 7,
+   "base": "20-45",
+   "lo": 8,
    "lt": 11,
    "ro": 46,
    "rt": 86,
-   "snow": 17,
+   "snow": 8,
    "src": "resort",
-   "src_time": "2026-12-17T11:03:15Z",
+   "src_time": "2026-12-17T17:16:07Z",
    "site": "https://www.crystalmountainresort.com"
   },
   {
@@ -2841,7 +2857,7 @@
    "lt": 10,
    "ro": 0,
    "rt": 38,
-   "snow": 7
+   "snow": 16
   },
   {
    "name": "Mt. Spokane",
@@ -2859,12 +2875,15 @@
    "slug": "stevens-pass-resort",
    "fc": 32,
    "s": "O",
-   "base": "43",
-   "lo": 3,
+   "base": "45",
+   "lo": 5,
    "lt": 14,
-   "ro": 14,
-   "rt": 57,
-   "snow": 18
+   "ro": 24,
+   "rt": 49,
+   "snow": 15,
+   "src": "resort",
+   "src_time": "2026-12-17T17:08:03Z",
+   "site": "https://www.stevenspass.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
   },
   {
    "name": "The Summit at Snoqualmie",
@@ -2873,7 +2892,7 @@
    "slug": "the-summit-at-snoqualmie",
    "fc": 17,
    "s": "C",
-   "opens": "Dec 16"
+   "opens": "Dec 26"
   },
   {
    "name": "White Pass",
@@ -2887,7 +2906,7 @@
    "lt": 8,
    "ro": null,
    "rt": 47,
-   "snow": 12
+   "snow": 10
   },
   {
    "name": "Grand Targhee",
@@ -2896,12 +2915,12 @@
    "slug": "grand-targhee-resort",
    "fc": 18,
    "s": "O",
-   "base": "54",
+   "base": "51",
    "lo": 6,
    "lt": 6,
-   "ro": 87,
+   "ro": 85,
    "rt": 95,
-   "snow": 22
+   "snow": 7
   },
   {
    "name": "Hogadon Basin",
@@ -2924,12 +2943,12 @@
    "slug": "jackson-hole",
    "fc": 3,
    "s": "O",
-   "base": "8-53",
+   "base": "7-50",
    "lo": 10,
    "lt": 13,
    "ro": 70,
    "rt": 141,
-   "snow": 15
+   "snow": 11
   },
   {
    "name": "Meadowlark Ski Lodge",
@@ -2970,10 +2989,10 @@
    "slug": "snowy-range-ski-recreation-area",
    "fc": null,
    "s": "O",
-   "base": "23-18",
+   "base": "24-19",
    "lo": 3,
    "lt": 5,
-   "ro": 19,
+   "ro": 20,
    "rt": 33,
    "snow": null
   },
