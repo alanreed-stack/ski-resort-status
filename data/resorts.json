@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-19T22:16:38Z",
+ "updated": "2026-12-20T01:10:40Z",
  "source": "OnTheSnow state and province ski reports",
  "stale_states": [],
  "snowpack": {
   "CO": 29,
   "UT": 91,
   "WY": 24,
-  "MT": 75,
+  "MT": 73,
   "ID": 38,
-  "NM": 42,
+  "NM": 38,
   "CA": 51,
   "WA": 58,
   "OR": 38,
   "VT": 61,
   "NH": 82,
   "ME": 56,
-  "NY": 43,
+  "NY": 46,
   "BC": 20,
   "AB": 25,
   "QC": 3
  },
  "resorts": [
   {
-   "name": "Banff Sunshine Updated 1 hour ago · Ikon Pass, Mountain Collective",
+   "name": "Banff Sunshine Updated 3 hours ago · Ikon Pass, Mountain Collective",
    "st": "AB",
    "pass": "",
    "slug": "banff-sunshine",
@@ -36,7 +36,7 @@
    "snow": null
   },
   {
-   "name": "Castle Mountain Updated 1 hour ago · Indy Pass",
+   "name": "Castle Mountain Updated 4 hours ago · Indy Pass",
    "st": "AB",
    "pass": "",
    "slug": "castle-mountain",
@@ -50,7 +50,7 @@
    "snow": null
   },
   {
-   "name": "Lake Louise Updated 58 minutes ago · Ikon Pass, Mountain Collective",
+   "name": "Lake Louise Updated 2 hours ago · Ikon Pass, Mountain Collective",
    "st": "AB",
    "pass": "",
    "slug": "lake-louise",
@@ -64,7 +64,7 @@
    "snow": null
   },
   {
-   "name": "Marmot Basin Updated 54 minutes ago · Mountain Collective",
+   "name": "Marmot Basin Updated 3 hours ago · Mountain Collective",
    "st": "AB",
    "pass": "",
    "slug": "marmot-basin",
@@ -78,7 +78,7 @@
    "snow": null
   },
   {
-   "name": "Mt. Norquay Updated 1 hour ago · Ikon Pass",
+   "name": "Mt. Norquay Updated 4 hours ago · Ikon Pass",
    "st": "AB",
    "pass": "",
    "slug": "ski-banff-norquay",
@@ -92,7 +92,7 @@
    "snow": null
   },
   {
-   "name": "Nakiska Updated 11 hours ago · Epic Pass",
+   "name": "Nakiska Updated 14 hours ago · Epic Pass",
    "st": "AB",
    "pass": "",
    "slug": "nakiska-ski-area",
@@ -120,7 +120,7 @@
    "snow": null
   },
   {
-   "name": "Apex Mountain Updated 6 hours ago · Indy Pass",
+   "name": "Apex Mountain Updated 9 hours ago · Indy Pass",
    "st": "BC",
    "pass": "",
    "slug": "apex-mountain",
@@ -134,7 +134,7 @@
    "snow": null
   },
   {
-   "name": "Baldy Updated 1 hour ago · Indy Pass",
+   "name": "Baldy Updated 3 hours ago · Indy Pass",
    "st": "BC",
    "pass": "",
    "slug": "mount-baldy-ski-corporation",
@@ -148,7 +148,7 @@
    "snow": null
   },
   {
-   "name": "Big White Updated 8 hours ago · Indy Pass",
+   "name": "Big White Updated 11 hours ago · Indy Pass",
    "st": "BC",
    "pass": "",
    "slug": "big-white",
@@ -162,7 +162,7 @@
    "snow": null
   },
   {
-   "name": "Cypress Mountain Updated 6 hours ago · Ikon Pass",
+   "name": "Cypress Mountain Updated 9 hours ago · Ikon Pass",
    "st": "BC",
    "pass": "",
    "slug": "cypress-mountain",
@@ -176,7 +176,7 @@
    "snow": null
   },
   {
-   "name": "Fernie Updated 11 hours ago · Epic Pass",
+   "name": "Fernie Updated 14 hours ago · Epic Pass",
    "st": "BC",
    "pass": "",
    "slug": "fernie-alpine",
@@ -190,7 +190,7 @@
    "snow": null
   },
   {
-   "name": "Grouse Mountain Updated 56 minutes ago",
+   "name": "Grouse Mountain Updated 3 hours ago",
    "st": "BC",
    "pass": "",
    "slug": "grouse-mountain",
@@ -204,7 +204,7 @@
    "snow": null
   },
   {
-   "name": "Hudson Bay Mountain Updated 9 hours ago · Indy Pass",
+   "name": "Hudson Bay Mountain Updated 12 hours ago · Indy Pass",
    "st": "BC",
    "pass": "",
    "slug": "hudson-bay-mountain",
@@ -218,7 +218,7 @@
    "snow": null
   },
   {
-   "name": "Kicking Horse Updated 11 hours ago · Epic Pass",
+   "name": "Kicking Horse Updated 14 hours ago · Epic Pass",
    "st": "BC",
    "pass": "",
    "slug": "kicking-horse",
@@ -232,7 +232,7 @@
    "snow": null
   },
   {
-   "name": "Kimberley Updated 9 hours ago · Epic Pass",
+   "name": "Kimberley Updated 12 hours ago · Epic Pass",
    "st": "BC",
    "pass": "",
    "slug": "kimberley",
@@ -274,7 +274,7 @@
    "snow": null
   },
   {
-   "name": "Mt. Seymour Updated 1 hour ago",
+   "name": "Mt. Seymour Updated 3 hours ago",
    "st": "BC",
    "pass": "",
    "slug": "mount-seymour",
@@ -288,7 +288,7 @@
    "snow": null
   },
   {
-   "name": "Mt. Washington Updated 6 hours ago · Indy Pass",
+   "name": "Mt. Washington Updated 9 hours ago · Indy Pass",
    "st": "BC",
    "pass": "",
    "slug": "mt-washington-alpine-resort",
@@ -302,7 +302,7 @@
    "snow": null
   },
   {
-   "name": "Panorama Updated 9 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Panorama Updated 12 hours ago · Ikon Pass, Mountain Collective",
    "st": "BC",
    "pass": "",
    "slug": "panorama-mountain",
@@ -316,7 +316,7 @@
    "snow": null
   },
   {
-   "name": "Powder King Updated 10 hours ago",
+   "name": "Powder King Updated 13 hours ago",
    "st": "BC",
    "pass": "",
    "slug": "powder-king",
@@ -330,7 +330,7 @@
    "snow": null
   },
   {
-   "name": "Red Mountain Updated 1 hour ago · Ikon Pass",
+   "name": "Red Mountain Updated 3 hours ago · Ikon Pass",
    "st": "BC",
    "pass": "",
    "slug": "red-resort",
@@ -344,7 +344,7 @@
    "snow": null
   },
   {
-   "name": "Revelstoke Updated 3 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Revelstoke Updated 6 hours ago · Ikon Pass, Mountain Collective",
    "st": "BC",
    "pass": "",
    "slug": "revelstoke-mountain",
@@ -358,7 +358,7 @@
    "snow": null
   },
   {
-   "name": "Sasquatch Mountain Resort Opening date to come · Indy Pass",
+   "name": "Sasquatch Mountain Resort Opens Dec 26 · Indy Pass",
    "st": "BC",
    "pass": "",
    "slug": "hemlock-valley-resort",
@@ -372,7 +372,7 @@
    "snow": null
   },
   {
-   "name": "SilverStar Updated 9 hours ago · Ikon Pass",
+   "name": "SilverStar Updated 12 hours ago · Ikon Pass",
    "st": "BC",
    "pass": "",
    "slug": "silver-star",
@@ -386,7 +386,7 @@
    "snow": null
   },
   {
-   "name": "Sun Peaks Updated 8 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Sun Peaks Updated 11 hours ago · Ikon Pass, Mountain Collective",
    "st": "BC",
    "pass": "",
    "slug": "sun-peaks",
@@ -400,7 +400,7 @@
    "snow": null
   },
   {
-   "name": "Whistler Blackcomb Updated 9 hours ago · Epic Pass",
+   "name": "Whistler Blackcomb Updated 11 hours ago · Epic Pass",
    "st": "BC",
    "pass": "",
    "slug": "whistler-blackcomb",
@@ -414,7 +414,7 @@
    "snow": null
   },
   {
-   "name": "Whitewater Updated 9 hours ago",
+   "name": "Whitewater Updated 12 hours ago",
    "st": "BC",
    "pass": "",
    "slug": "whitewater",
@@ -428,7 +428,7 @@
    "snow": null
   },
   {
-   "name": "Bear Mountain Updated 5 hours ago · Ikon Pass",
+   "name": "Bear Mountain Updated 56 minutes ago · Ikon Pass",
    "st": "CA",
    "pass": "",
    "slug": "bear-mountain",
@@ -442,7 +442,7 @@
    "snow": null
   },
   {
-   "name": "Bear Valley Updated 5 hours ago · Indy Pass",
+   "name": "Bear Valley Updated 8 hours ago · Indy Pass",
    "st": "CA",
    "pass": "",
    "slug": "bear-valley",
@@ -456,7 +456,7 @@
    "snow": null
   },
   {
-   "name": "Boreal Mountain Updated 4 hours ago",
+   "name": "Boreal Mountain Updated 7 hours ago",
    "st": "CA",
    "pass": "",
    "slug": "boreal",
@@ -470,7 +470,7 @@
    "snow": null
   },
   {
-   "name": "China Peak Updated 6 hours ago",
+   "name": "China Peak Updated 8 hours ago",
    "st": "CA",
    "pass": "",
    "slug": "ski-china-peak",
@@ -484,7 +484,7 @@
    "snow": null
   },
   {
-   "name": "Dodge Ridge Updated 9 hours ago · Indy Pass",
+   "name": "Dodge Ridge Updated 12 hours ago · Indy Pass",
    "st": "CA",
    "pass": "",
    "slug": "dodge-ridge",
@@ -498,7 +498,7 @@
    "snow": null
   },
   {
-   "name": "Donner Ski Ranch Updated 5 hours ago · Indy Pass",
+   "name": "Donner Ski Ranch Updated 8 hours ago · Indy Pass",
    "st": "CA",
    "pass": "",
    "slug": "donner-ski-ranch",
@@ -512,7 +512,7 @@
    "snow": null
   },
   {
-   "name": "Heavenly Updated 6 hours ago · Epic Pass",
+   "name": "Heavenly Updated 9 hours ago · Epic Pass",
    "st": "CA",
    "pass": "",
    "slug": "heavenly-mountain-resort",
@@ -526,7 +526,7 @@
    "snow": null
   },
   {
-   "name": "Homewood Updated 5 hours ago",
+   "name": "Homewood Updated 8 hours ago",
    "st": "CA",
    "pass": "",
    "slug": "homewood-mountain-resort",
@@ -540,7 +540,7 @@
    "snow": null
   },
   {
-   "name": "June Mountain Updated 5 hours ago · Ikon Pass",
+   "name": "June Mountain Updated 8 hours ago · Ikon Pass",
    "st": "CA",
    "pass": "",
    "slug": "june-mountain",
@@ -554,7 +554,7 @@
    "snow": null
   },
   {
-   "name": "Kirkwood Updated 6 hours ago · Epic Pass",
+   "name": "Kirkwood Updated 9 hours ago · Epic Pass",
    "st": "CA",
    "pass": "",
    "slug": "kirkwood",
@@ -568,7 +568,7 @@
    "snow": null
   },
   {
-   "name": "Mammoth Updated 7 hours ago · Ikon Pass",
+   "name": "Mammoth Updated 10 hours ago · Ikon Pass",
    "st": "CA",
    "pass": "",
    "slug": "mammoth-mountain-ski-area",
@@ -582,7 +582,7 @@
    "snow": null
   },
   {
-   "name": "Mountain High Updated 8 hours ago · Indy Pass",
+   "name": "Mountain High Updated 11 hours ago · Indy Pass",
    "st": "CA",
    "pass": "",
    "slug": "mountain-high",
@@ -596,7 +596,7 @@
    "snow": null
   },
   {
-   "name": "Mt. Baldy Updated 4 hours ago",
+   "name": "Mt. Baldy Updated 7 hours ago",
    "st": "CA",
    "pass": "",
    "slug": "mt-baldy",
@@ -624,7 +624,7 @@
    "snow": null
   },
   {
-   "name": "Northstar California Updated 7 hours ago · Epic Pass",
+   "name": "Northstar California Updated 10 hours ago · Epic Pass",
    "st": "CA",
    "pass": "",
    "slug": "northstar-california",
@@ -638,7 +638,7 @@
    "snow": null
   },
   {
-   "name": "Palisades Tahoe Updated 5 hours ago · Ikon Pass",
+   "name": "Palisades Tahoe Updated 7 hours ago · Ikon Pass",
    "st": "CA",
    "pass": "",
    "slug": "palisades-tahoe",
@@ -652,7 +652,7 @@
    "snow": null
   },
   {
-   "name": "Sierra Updated 8 hours ago · Ikon Pass",
+   "name": "Sierra Updated 11 hours ago · Ikon Pass",
    "st": "CA",
    "pass": "",
    "slug": "sierra-at-tahoe",
@@ -666,7 +666,7 @@
    "snow": null
   },
   {
-   "name": "Snow Summit Updated 5 hours ago · Ikon Pass",
+   "name": "Snow Summit Updated 56 minutes ago · Ikon Pass",
    "st": "CA",
    "pass": "",
    "slug": "snow-summit",
@@ -680,7 +680,7 @@
    "snow": null
   },
   {
-   "name": "Snow Valley Updated 4 hours ago · Ikon Pass",
+   "name": "Snow Valley Updated 56 minutes ago · Ikon Pass",
    "st": "CA",
    "pass": "",
    "slug": "snow-valley",
@@ -694,7 +694,7 @@
    "snow": null
   },
   {
-   "name": "Soda Springs Updated 4 hours ago",
+   "name": "Soda Springs Updated 7 hours ago",
    "st": "CA",
    "pass": "",
    "slug": "soda-springs",
@@ -708,7 +708,7 @@
    "snow": null
   },
   {
-   "name": "Sugar Bowl Updated 7 hours ago · Mountain Collective",
+   "name": "Sugar Bowl Updated 10 hours ago · Mountain Collective",
    "st": "CA",
    "pass": "",
    "slug": "sugar-bowl-resort",
@@ -722,7 +722,7 @@
    "snow": null
   },
   {
-   "name": "Tahoe Donner Updated 4 hours ago",
+   "name": "Tahoe Donner Updated 7 hours ago",
    "st": "CA",
    "pass": "",
    "slug": "tahoe-donner",
@@ -750,7 +750,7 @@
    "snow": null
   },
   {
-   "name": "Arapahoe Basin Updated 5 hours ago · Ikon Pass",
+   "name": "Arapahoe Basin Updated 1 hour ago · Ikon Pass",
    "st": "CO",
    "pass": "",
    "slug": "arapahoe-basin-ski-area",
@@ -764,7 +764,7 @@
    "snow": null
   },
   {
-   "name": "Aspen Snowmass Updated 9 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Aspen Snowmass Updated 12 hours ago · Ikon Pass, Mountain Collective",
    "st": "CO",
    "pass": "",
    "slug": "aspen-snowmass",
@@ -778,7 +778,7 @@
    "snow": null
   },
   {
-   "name": "Beaver Creek Updated 9 hours ago · Epic Pass",
+   "name": "Beaver Creek Updated 12 hours ago · Epic Pass",
    "st": "CO",
    "pass": "",
    "slug": "beaver-creek",
@@ -792,7 +792,7 @@
    "snow": null
   },
   {
-   "name": "Breckenridge Updated 10 hours ago · Epic Pass",
+   "name": "Breckenridge Updated 13 hours ago · Epic Pass",
    "st": "CO",
    "pass": "",
    "slug": "breckenridge",
@@ -820,7 +820,7 @@
    "snow": null
   },
   {
-   "name": "Copper Mountain Updated 9 hours ago · Ikon Pass",
+   "name": "Copper Mountain Updated 12 hours ago · Ikon Pass",
    "st": "CO",
    "pass": "",
    "slug": "copper-mountain-resort",
@@ -834,7 +834,7 @@
    "snow": null
   },
   {
-   "name": "Crested Butte Updated 9 hours ago · Epic Pass",
+   "name": "Crested Butte Updated 12 hours ago · Epic Pass",
    "st": "CO",
    "pass": "",
    "slug": "crested-butte-mountain-resort",
@@ -862,7 +862,7 @@
    "snow": null
   },
   {
-   "name": "Eldora Updated 9 hours ago · Ikon Pass",
+   "name": "Eldora Updated 12 hours ago · Ikon Pass",
    "st": "CO",
    "pass": "",
    "slug": "eldora-mountain-resort",
@@ -890,7 +890,7 @@
    "snow": null
   },
   {
-   "name": "Howelsen Hill Updated 3 hours ago · Indy Pass",
+   "name": "Howelsen Hill Updated 6 hours ago · Indy Pass",
    "st": "CO",
    "pass": "",
    "slug": "howelsen-hill",
@@ -904,7 +904,7 @@
    "snow": null
   },
   {
-   "name": "Keystone Updated 9 hours ago · Epic Pass",
+   "name": "Keystone Updated 12 hours ago · Epic Pass",
    "st": "CO",
    "pass": "",
    "slug": "keystone",
@@ -918,7 +918,7 @@
    "snow": null
   },
   {
-   "name": "Loveland Updated 9 hours ago · Indy Pass",
+   "name": "Loveland Updated 12 hours ago · Indy Pass",
    "st": "CO",
    "pass": "",
    "slug": "loveland",
@@ -932,7 +932,7 @@
    "snow": null
   },
   {
-   "name": "Monarch Updated 7 hours ago",
+   "name": "Monarch Updated 9 hours ago",
    "st": "CO",
    "pass": "",
    "slug": "monarch-mountain",
@@ -946,7 +946,7 @@
    "snow": null
   },
   {
-   "name": "Powderhorn Updated 9 hours ago · Indy Pass",
+   "name": "Powderhorn Updated 12 hours ago · Indy Pass",
    "st": "CO",
    "pass": "",
    "slug": "powderhorn",
@@ -988,7 +988,7 @@
    "snow": null
   },
   {
-   "name": "Steamboat Updated 10 hours ago · Ikon Pass",
+   "name": "Steamboat Updated 13 hours ago · Ikon Pass",
    "st": "CO",
    "pass": "",
    "slug": "steamboat",
@@ -1002,7 +1002,7 @@
    "snow": null
   },
   {
-   "name": "Sunlight Mountain Updated 7 hours ago · Indy Pass",
+   "name": "Sunlight Mountain Updated 10 hours ago · Indy Pass",
    "st": "CO",
    "pass": "",
    "slug": "sunlight-mountain-resort",
@@ -1016,7 +1016,7 @@
    "snow": null
   },
   {
-   "name": "Telluride Updated 9 hours ago · Epic Pass",
+   "name": "Telluride Updated 12 hours ago · Epic Pass",
    "st": "CO",
    "pass": "",
    "slug": "telluride",
@@ -1030,7 +1030,7 @@
    "snow": null
   },
   {
-   "name": "Vail Updated 9 hours ago · Epic Pass",
+   "name": "Vail Updated 12 hours ago · Epic Pass",
    "st": "CO",
    "pass": "",
    "slug": "vail",
@@ -1044,7 +1044,7 @@
    "snow": null
   },
   {
-   "name": "Winter Park Updated 5 hours ago · Ikon Pass",
+   "name": "Winter Park Updated 1 hour ago · Ikon Pass",
    "st": "CO",
    "pass": "",
    "slug": "winter-park-resort",
@@ -1058,7 +1058,7 @@
    "snow": null
   },
   {
-   "name": "Wolf Creek Updated 8 hours ago",
+   "name": "Wolf Creek Updated 11 hours ago",
    "st": "CO",
    "pass": "",
    "slug": "wolf-creek-ski-area",
@@ -1072,7 +1072,7 @@
    "snow": null
   },
   {
-   "name": "Bogus Basin Updated 6 hours ago",
+   "name": "Bogus Basin Updated 9 hours ago",
    "st": "ID",
    "pass": "",
    "slug": "bogus-basin",
@@ -1086,7 +1086,7 @@
    "snow": null
   },
   {
-   "name": "Brundage Mountain Updated 4 hours ago · Indy Pass",
+   "name": "Brundage Mountain Updated 7 hours ago · Indy Pass",
    "st": "ID",
    "pass": "",
    "slug": "brundage-mountain-resort",
@@ -1114,7 +1114,7 @@
    "snow": null
   },
   {
-   "name": "Lookout Pass Updated 8 hours ago",
+   "name": "Lookout Pass Updated 11 hours ago",
    "st": "ID",
    "pass": "",
    "slug": "lookout-pass-ski-area",
@@ -1128,7 +1128,7 @@
    "snow": null
   },
   {
-   "name": "Magic Mountain Updated 4 hours ago · Indy Pass",
+   "name": "Magic Mountain Updated 7 hours ago · Indy Pass",
    "st": "ID",
    "pass": "",
    "slug": "magic-mountain-ski-area",
@@ -1156,7 +1156,7 @@
    "snow": null
   },
   {
-   "name": "Pomerelle Updated 4 hours ago · Indy Pass",
+   "name": "Pomerelle Updated 7 hours ago · Indy Pass",
    "st": "ID",
    "pass": "",
    "slug": "pomerelle-mountain-resort",
@@ -1170,7 +1170,7 @@
    "snow": null
   },
   {
-   "name": "Schweitzer Updated 4 hours ago · Ikon Pass",
+   "name": "Schweitzer Updated 7 hours ago · Ikon Pass",
    "st": "ID",
    "pass": "",
    "slug": "schweitzer",
@@ -1184,7 +1184,7 @@
    "snow": null
   },
   {
-   "name": "Silver Mountain Updated 3 hours ago · Indy Pass",
+   "name": "Silver Mountain Updated 6 hours ago · Indy Pass",
    "st": "ID",
    "pass": "",
    "slug": "silver-mountain",
@@ -1212,7 +1212,7 @@
    "snow": null
   },
   {
-   "name": "Sun Valley Updated 9 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Sun Valley Updated 12 hours ago · Ikon Pass, Mountain Collective",
    "st": "ID",
    "pass": "",
    "slug": "sun-valley",
@@ -1226,7 +1226,7 @@
    "snow": null
   },
   {
-   "name": "Tamarack Resort Updated 4 hours ago · Indy Pass",
+   "name": "Tamarack Resort Updated 7 hours ago · Indy Pass",
    "st": "ID",
    "pass": "",
    "slug": "tamarack-resort",
@@ -1352,7 +1352,7 @@
    "snow": null
   },
   {
-   "name": "Saddleback Updated 3 hours ago · Indy Pass",
+   "name": "Saddleback Updated 6 hours ago · Indy Pass",
    "st": "ME",
    "pass": "",
    "slug": "saddleback-inc",
@@ -1366,7 +1366,7 @@
    "snow": null
   },
   {
-   "name": "Sugarloaf Updated 9 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Sugarloaf Updated 12 hours ago · Ikon Pass, Mountain Collective",
    "st": "ME",
    "pass": "",
    "slug": "sugarloaf",
@@ -1380,7 +1380,7 @@
    "snow": null
   },
   {
-   "name": "Sunday River Updated 3 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Sunday River Updated 6 hours ago · Ikon Pass, Mountain Collective",
    "st": "ME",
    "pass": "",
    "slug": "sunday-river",
@@ -1394,7 +1394,7 @@
    "snow": null
   },
   {
-   "name": "Big Sky Updated 1 hour ago · Ikon Pass, Mountain Collective",
+   "name": "Big Sky Updated 2 hours ago · Ikon Pass, Mountain Collective",
    "st": "MT",
    "pass": "",
    "slug": "big-sky-resort",
@@ -1408,7 +1408,7 @@
    "snow": null
   },
   {
-   "name": "Blacktail Mountain Updated 6 hours ago",
+   "name": "Blacktail Mountain Updated 9 hours ago",
    "st": "MT",
    "pass": "",
    "slug": "blacktail-mountain-ski-area",
@@ -1422,7 +1422,7 @@
    "snow": null
   },
   {
-   "name": "Bridger Bowl Updated 9 hours ago",
+   "name": "Bridger Bowl Updated 2 hours ago",
    "st": "MT",
    "pass": "",
    "slug": "bridger-bowl",
@@ -1436,7 +1436,7 @@
    "snow": null
   },
   {
-   "name": "Discovery Ski Updated 6 hours ago",
+   "name": "Discovery Ski Updated 9 hours ago",
    "st": "MT",
    "pass": "",
    "slug": "discovery-ski-area",
@@ -1450,7 +1450,7 @@
    "snow": null
   },
   {
-   "name": "Great Divide Updated 6 hours ago",
+   "name": "Great Divide Updated 9 hours ago",
    "st": "MT",
    "pass": "",
    "slug": "great-divide",
@@ -1464,7 +1464,7 @@
    "snow": null
   },
   {
-   "name": "Lost Trail Updated 30 minutes ago · Indy Pass",
+   "name": "Lost Trail Updated 3 hours ago · Indy Pass",
    "st": "MT",
    "pass": "",
    "slug": "lost-trail-powder-mtn",
@@ -1492,7 +1492,7 @@
    "snow": null
   },
   {
-   "name": "Montana Snowbowl Updated 3 hours ago · Indy Pass",
+   "name": "Montana Snowbowl Updated 6 hours ago · Indy Pass",
    "st": "MT",
    "pass": "",
    "slug": "montana-snowbowl",
@@ -1506,7 +1506,7 @@
    "snow": null
   },
   {
-   "name": "Red Lodge Mtn. Updated 9 hours ago · Indy Pass",
+   "name": "Red Lodge Mtn. Updated 12 hours ago · Indy Pass",
    "st": "MT",
    "pass": "",
    "slug": "red-lodge-mountain",
@@ -1520,7 +1520,7 @@
    "snow": null
   },
   {
-   "name": "Showdown Updated 8 hours ago · Indy Pass",
+   "name": "Showdown Updated 11 hours ago · Indy Pass",
    "st": "MT",
    "pass": "",
    "slug": "showdown-ski-area",
@@ -1534,7 +1534,7 @@
    "snow": null
   },
   {
-   "name": "Teton Pass Updated 6 hours ago",
+   "name": "Teton Pass Updated 9 hours ago",
    "st": "MT",
    "pass": "",
    "slug": "teton-pass-ski-area",
@@ -1548,7 +1548,7 @@
    "snow": null
   },
   {
-   "name": "Whitefish Updated 17 minutes ago",
+   "name": "Whitefish Updated 3 hours ago",
    "st": "MT",
    "pass": "",
    "slug": "whitefish-mountain-resort",
@@ -1576,7 +1576,7 @@
    "snow": null
   },
   {
-   "name": "Black Mountain Updated 3 hours ago · Indy Pass",
+   "name": "Black Mountain Updated 6 hours ago · Indy Pass",
    "st": "NH",
    "pass": "",
    "slug": "black-mountain",
@@ -1590,7 +1590,7 @@
    "snow": null
   },
   {
-   "name": "Bretton Woods Updated 10 hours ago",
+   "name": "Bretton Woods Updated 13 hours ago",
    "st": "NH",
    "pass": "",
    "slug": "bretton-woods",
@@ -1604,7 +1604,7 @@
    "snow": null
   },
   {
-   "name": "Cannon Mountain Updated 10 hours ago · Indy Pass",
+   "name": "Cannon Mountain Updated 12 hours ago · Indy Pass",
    "st": "NH",
    "pass": "",
    "slug": "cannon-mountain",
@@ -1618,7 +1618,7 @@
    "snow": null
   },
   {
-   "name": "Cranmore Mountain Updated 3 hours ago",
+   "name": "Cranmore Mountain Updated 6 hours ago",
    "st": "NH",
    "pass": "",
    "slug": "cranmore-mountain-resort",
@@ -1646,7 +1646,7 @@
    "snow": null
   },
   {
-   "name": "Dartmouth Skiway Opening date to come · Indy Pass",
+   "name": "Dartmouth Skiway Opens Dec 26 · Indy Pass",
    "st": "NH",
    "pass": "",
    "slug": "dartmouth-skiway",
@@ -1688,7 +1688,7 @@
    "snow": null
   },
   {
-   "name": "Loon Mountain Updated 10 hours ago · Ikon Pass",
+   "name": "Loon Mountain Updated 13 hours ago · Ikon Pass",
    "st": "NH",
    "pass": "",
    "slug": "loon-mountain",
@@ -1702,7 +1702,7 @@
    "snow": null
   },
   {
-   "name": "Mount Sunapee Updated 3 hours ago · Epic Pass",
+   "name": "Mount Sunapee Updated 6 hours ago · Epic Pass",
    "st": "NH",
    "pass": "",
    "slug": "mount-sunapee",
@@ -1716,7 +1716,7 @@
    "snow": null
   },
   {
-   "name": "Pats Peak Updated 2 hours ago · Indy Pass",
+   "name": "Pats Peak Updated 5 hours ago · Indy Pass",
    "st": "NH",
    "pass": "",
    "slug": "pats-peak",
@@ -1730,7 +1730,7 @@
    "snow": null
   },
   {
-   "name": "Ragged Mountain Updated 10 hours ago · Indy Pass",
+   "name": "Ragged Mountain Updated 13 hours ago · Indy Pass",
    "st": "NH",
    "pass": "",
    "slug": "ragged-mountain-resort",
@@ -1758,7 +1758,7 @@
    "snow": null
   },
   {
-   "name": "Waterville Valley Updated 10 hours ago · Indy Pass",
+   "name": "Waterville Valley Updated 13 hours ago · Indy Pass",
    "st": "NH",
    "pass": "",
    "slug": "waterville-valley",
@@ -1786,7 +1786,7 @@
    "snow": null
   },
   {
-   "name": "Wildcat Updated 3 hours ago · Epic Pass",
+   "name": "Wildcat Updated 6 hours ago · Epic Pass",
    "st": "NH",
    "pass": "",
    "slug": "wildcat-mountain",
@@ -1800,7 +1800,7 @@
    "snow": null
   },
   {
-   "name": "Angel Fire Updated 9 hours ago",
+   "name": "Angel Fire Updated 12 hours ago",
    "st": "NM",
    "pass": "",
    "slug": "angel-fire-resort",
@@ -1828,7 +1828,7 @@
    "snow": null
   },
   {
-   "name": "Pajarito Updated 8 hours ago",
+   "name": "Pajarito Updated 11 hours ago",
    "st": "NM",
    "pass": "",
    "slug": "pajarito-mountain-ski-area",
@@ -1842,7 +1842,7 @@
    "snow": null
   },
   {
-   "name": "Red River Updated 16 minutes ago",
+   "name": "Red River Updated 3 hours ago",
    "st": "NM",
    "pass": "",
    "slug": "red-river",
@@ -1856,7 +1856,7 @@
    "snow": null
   },
   {
-   "name": "Sandia Peak Updated 10 hours ago",
+   "name": "Sandia Peak Updated 13 hours ago",
    "st": "NM",
    "pass": "",
    "slug": "sandia-peak",
@@ -1870,7 +1870,7 @@
    "snow": null
   },
   {
-   "name": "Sipapu Ski Updated 12 hours ago",
+   "name": "Sipapu Ski Updated 15 hours ago",
    "st": "NM",
    "pass": "",
    "slug": "sipapu-ski-and-summer-resort",
@@ -1884,7 +1884,7 @@
    "snow": null
   },
   {
-   "name": "Ski Apache Updated 6 hours ago",
+   "name": "Ski Apache Updated 9 hours ago",
    "st": "NM",
    "pass": "",
    "slug": "ski-apache",
@@ -1898,7 +1898,7 @@
    "snow": null
   },
   {
-   "name": "Ski Santa Fe Updated 16 minutes ago",
+   "name": "Ski Santa Fe Updated 3 hours ago",
    "st": "NM",
    "pass": "",
    "slug": "ski-santa-fe",
@@ -1912,7 +1912,7 @@
    "snow": null
   },
   {
-   "name": "Taos Updated 6 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Taos Updated 9 hours ago · Ikon Pass, Mountain Collective",
    "st": "NM",
    "pass": "",
    "slug": "taos-ski-valley",
@@ -1926,7 +1926,7 @@
    "snow": null
   },
   {
-   "name": "Belleayre Updated 9 hours ago · Indy Pass",
+   "name": "Belleayre Updated 12 hours ago · Indy Pass",
    "st": "NY",
    "pass": "",
    "slug": "belleayre",
@@ -2010,7 +2010,7 @@
    "snow": null
   },
   {
-   "name": "Gore Mountain Updated 37 minutes ago · Indy Pass",
+   "name": "Gore Mountain Updated 3 hours ago · Indy Pass",
    "st": "NY",
    "pass": "",
    "slug": "gore-mountain",
@@ -2024,7 +2024,7 @@
    "snow": null
   },
   {
-   "name": "Greek Peak Updated 2 hours ago · Indy Pass",
+   "name": "Greek Peak Updated 5 hours ago · Indy Pass",
    "st": "NY",
    "pass": "",
    "slug": "greek-peak",
@@ -2206,7 +2206,7 @@
    "snow": null
   },
   {
-   "name": "Plattekill Updated 2 hours ago",
+   "name": "Plattekill Updated 5 hours ago",
    "st": "NY",
    "pass": "",
    "slug": "plattekill-mountain",
@@ -2290,7 +2290,7 @@
    "snow": null
   },
   {
-   "name": "Titus Mountain Updated 2 hours ago · Indy Pass",
+   "name": "Titus Mountain Updated 5 hours ago · Indy Pass",
    "st": "NY",
    "pass": "",
    "slug": "titus-mountain",
@@ -2318,7 +2318,7 @@
    "snow": null
   },
   {
-   "name": "Whiteface Updated 5 hours ago · Indy Pass, Mountain Collective",
+   "name": "Whiteface Updated 8 hours ago · Indy Pass, Mountain Collective",
    "st": "NY",
    "pass": "",
    "slug": "whiteface-mountain-resort",
@@ -2346,7 +2346,7 @@
    "snow": null
   },
   {
-   "name": "Windham Mountain Updated 2 hours ago",
+   "name": "Windham Mountain Updated 5 hours ago",
    "st": "NY",
    "pass": "",
    "slug": "windham-mountain",
@@ -2374,7 +2374,7 @@
    "snow": null
   },
   {
-   "name": "Anthony Lakes Updated 3 hours ago",
+   "name": "Anthony Lakes Updated 1 hour ago",
    "st": "OR",
    "pass": "",
    "slug": "anthony-lakes-mountain-resort",
@@ -2430,7 +2430,7 @@
    "snow": null
   },
   {
-   "name": "Mt. Bachelor Updated 4 hours ago · Ikon Pass",
+   "name": "Mt. Bachelor Updated 1 hour ago · Ikon Pass",
    "st": "OR",
    "pass": "",
    "slug": "mt-bachelor",
@@ -2444,7 +2444,7 @@
    "snow": null
   },
   {
-   "name": "Mt. Hood Meadows Updated 8 hours ago · Indy Pass",
+   "name": "Mt. Hood Meadows Updated 1 hour ago · Indy Pass",
    "st": "OR",
    "pass": "",
    "slug": "mt-hood-meadows",
@@ -2472,7 +2472,7 @@
    "snow": null
   },
   {
-   "name": "Timberline Lodge Updated 33 minutes ago",
+   "name": "Timberline Lodge Updated 1 hour ago",
    "st": "OR",
    "pass": "",
    "slug": "timberline-lodge",
@@ -2486,7 +2486,7 @@
    "snow": null
   },
   {
-   "name": "Willamette Pass Updated 3 hours ago",
+   "name": "Willamette Pass Updated 6 hours ago",
    "st": "OR",
    "pass": "",
    "slug": "willamette-pass",
@@ -2500,7 +2500,7 @@
    "snow": null
   },
   {
-   "name": "Bromont Montagne Updated 2 hours ago · Mountain Collective",
+   "name": "Bromont Montagne Updated 5 hours ago · Mountain Collective",
    "st": "QC",
    "pass": "",
    "slug": "ski-bromont",
@@ -2514,7 +2514,7 @@
    "snow": null
   },
   {
-   "name": "Camp Fortune Updated 2 hours ago · Indy Pass",
+   "name": "Camp Fortune Updated 5 hours ago · Indy Pass",
    "st": "QC",
    "pass": "",
    "slug": "camp-fortune",
@@ -2528,7 +2528,7 @@
    "snow": null
   },
   {
-   "name": "Le Massif Updated 2 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Le Massif Updated 5 hours ago · Ikon Pass, Mountain Collective",
    "st": "QC",
    "pass": "",
    "slug": "le-massif",
@@ -2556,7 +2556,7 @@
    "snow": null
   },
   {
-   "name": "Mont Blanc/Faustin Updated 2 hours ago · Indy Pass",
+   "name": "Mont Blanc/Faustin Updated 5 hours ago · Indy Pass",
    "st": "QC",
    "pass": "",
    "slug": "mont-blanc",
@@ -2584,7 +2584,7 @@
    "snow": null
   },
   {
-   "name": "Mont Orford Updated 2 hours ago",
+   "name": "Mont Orford Updated 5 hours ago",
    "st": "QC",
    "pass": "",
    "slug": "mont-orford",
@@ -2598,7 +2598,7 @@
    "snow": null
   },
   {
-   "name": "Mont Saint Sauveur Updated 2 hours ago",
+   "name": "Mont Saint Sauveur Updated 5 hours ago",
    "st": "QC",
    "pass": "",
    "slug": "mont-saint-sauveur",
@@ -2612,7 +2612,7 @@
    "snow": null
   },
   {
-   "name": "Mont Sutton Updated 10 hours ago · Indy Pass",
+   "name": "Mont Sutton Updated 13 hours ago · Indy Pass",
    "st": "QC",
    "pass": "",
    "slug": "mont-sutton",
@@ -2626,7 +2626,7 @@
    "snow": null
   },
   {
-   "name": "Mont-Sainte-Anne Updated 10 hours ago · Epic Pass",
+   "name": "Mont-Sainte-Anne Updated 13 hours ago · Epic Pass",
    "st": "QC",
    "pass": "",
    "slug": "mont-sainte-anne",
@@ -2654,7 +2654,7 @@
    "snow": null
   },
   {
-   "name": "Owl's Head Updated 2 hours ago · Indy Pass",
+   "name": "Owl's Head Updated 5 hours ago · Indy Pass",
    "st": "QC",
    "pass": "",
    "slug": "owls-head",
@@ -2668,7 +2668,7 @@
    "snow": null
   },
   {
-   "name": "Stoneham Mountain Updated 10 hours ago · Epic Pass",
+   "name": "Stoneham Mountain Updated 13 hours ago · Epic Pass",
    "st": "QC",
    "pass": "",
    "slug": "stoneham",
@@ -2682,7 +2682,7 @@
    "snow": null
   },
   {
-   "name": "Tremblant Updated 1 hour ago · Ikon Pass",
+   "name": "Tremblant Updated 3 hours ago · Ikon Pass",
    "st": "QC",
    "pass": "",
    "slug": "tremblant",
@@ -2696,7 +2696,7 @@
    "snow": null
   },
   {
-   "name": "Vorlage Updated 2 hours ago · Indy Pass",
+   "name": "Vorlage Updated 5 hours ago · Indy Pass",
    "st": "QC",
    "pass": "",
    "slug": "vorlage",
@@ -2710,7 +2710,7 @@
    "snow": null
   },
   {
-   "name": "Alta Updated 6 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Alta Updated 9 hours ago · Ikon Pass, Mountain Collective",
    "st": "UT",
    "pass": "",
    "slug": "alta-ski-area",
@@ -2724,7 +2724,7 @@
    "snow": null
   },
   {
-   "name": "Beaver Mountain Updated 9 hours ago · Indy Pass",
+   "name": "Beaver Mountain Updated 12 hours ago · Indy Pass",
    "st": "UT",
    "pass": "",
    "slug": "beaver-mountain",
@@ -2738,7 +2738,7 @@
    "snow": null
   },
   {
-   "name": "Brian Head Updated 9 hours ago",
+   "name": "Brian Head Updated 12 hours ago",
    "st": "UT",
    "pass": "",
    "slug": "brian-head-resort",
@@ -2752,7 +2752,7 @@
    "snow": null
   },
   {
-   "name": "Brighton Updated 10 hours ago · Ikon Pass",
+   "name": "Brighton Updated 13 hours ago · Ikon Pass",
    "st": "UT",
    "pass": "",
    "slug": "brighton-resort",
@@ -2766,7 +2766,7 @@
    "snow": null
   },
   {
-   "name": "Deer Valley Updated 10 hours ago · Ikon Pass",
+   "name": "Deer Valley Updated 13 hours ago · Ikon Pass",
    "st": "UT",
    "pass": "",
    "slug": "deer-valley-resort",
@@ -2794,7 +2794,7 @@
    "snow": null
   },
   {
-   "name": "Nordic Valley Updated 7 hours ago",
+   "name": "Nordic Valley Updated 9 hours ago",
    "st": "UT",
    "pass": "",
    "slug": "wolf-creek",
@@ -2808,7 +2808,7 @@
    "snow": null
   },
   {
-   "name": "Park City Updated 9 hours ago · Epic Pass",
+   "name": "Park City Updated 12 hours ago · Epic Pass",
    "st": "UT",
    "pass": "",
    "slug": "park-city-mountain-resort",
@@ -2822,7 +2822,7 @@
    "snow": null
   },
   {
-   "name": "Powder Mountain Updated 9 hours ago",
+   "name": "Powder Mountain Updated 12 hours ago",
    "st": "UT",
    "pass": "",
    "slug": "powder-mountain",
@@ -2836,7 +2836,7 @@
    "snow": null
   },
   {
-   "name": "Snowbasin Updated 9 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Snowbasin Updated 12 hours ago · Ikon Pass, Mountain Collective",
    "st": "UT",
    "pass": "",
    "slug": "snowbasin",
@@ -2850,7 +2850,7 @@
    "snow": null
   },
   {
-   "name": "Snowbird Updated 10 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Snowbird Updated 13 hours ago · Ikon Pass, Mountain Collective",
    "st": "UT",
    "pass": "",
    "slug": "snowbird",
@@ -2864,7 +2864,7 @@
    "snow": null
   },
   {
-   "name": "Solitude Updated 9 hours ago · Ikon Pass",
+   "name": "Solitude Updated 12 hours ago · Ikon Pass",
    "st": "UT",
    "pass": "",
    "slug": "solitude-mountain-resort",
@@ -2878,7 +2878,7 @@
    "snow": null
   },
   {
-   "name": "Sundance Updated 10 hours ago",
+   "name": "Sundance Updated 13 hours ago",
    "st": "UT",
    "pass": "",
    "slug": "sundance",
@@ -2892,7 +2892,7 @@
    "snow": null
   },
   {
-   "name": "Bolton Valley Updated 2 hours ago · Indy Pass",
+   "name": "Bolton Valley Updated 5 hours ago · Indy Pass",
    "st": "VT",
    "pass": "",
    "slug": "bolton-valley",
@@ -2920,7 +2920,7 @@
    "snow": null
   },
   {
-   "name": "Burke Mountain Updated 2 hours ago · Indy Pass",
+   "name": "Burke Mountain Updated 5 hours ago · Indy Pass",
    "st": "VT",
    "pass": "",
    "slug": "burke-mountain",
@@ -2934,7 +2934,7 @@
    "snow": null
   },
   {
-   "name": "Jay Peak Updated 2 hours ago · Indy Pass",
+   "name": "Jay Peak Updated 5 hours ago · Indy Pass",
    "st": "VT",
    "pass": "",
    "slug": "jay-peak",
@@ -2948,7 +2948,7 @@
    "snow": null
   },
   {
-   "name": "Killington Updated 30 minutes ago · Ikon Pass",
+   "name": "Killington Updated 3 hours ago · Ikon Pass",
    "st": "VT",
    "pass": "",
    "slug": "killington-resort",
@@ -2962,7 +2962,7 @@
    "snow": null
   },
   {
-   "name": "Mad River Glen Updated 2 hours ago",
+   "name": "Mad River Glen Updated 5 hours ago",
    "st": "VT",
    "pass": "",
    "slug": "mad-river-glen",
@@ -2976,7 +2976,7 @@
    "snow": null
   },
   {
-   "name": "Magic Mountain Opening date to come · Indy Pass",
+   "name": "Magic Mountain Opens Dec 26 · Indy Pass",
    "st": "VT",
    "pass": "",
    "slug": "magic-mountain",
@@ -2990,7 +2990,7 @@
    "snow": null
   },
   {
-   "name": "Mount Snow Updated 3 hours ago · Epic Pass",
+   "name": "Mount Snow Updated 5 hours ago · Epic Pass",
    "st": "VT",
    "pass": "",
    "slug": "mount-snow",
@@ -3004,7 +3004,7 @@
    "snow": null
   },
   {
-   "name": "Okemo Updated 3 hours ago · Epic Pass",
+   "name": "Okemo Updated 5 hours ago · Epic Pass",
    "st": "VT",
    "pass": "",
    "slug": "okemo-mountain-resort",
@@ -3018,7 +3018,7 @@
    "snow": null
   },
   {
-   "name": "Pico Mountain Updated 30 minutes ago · Ikon Pass",
+   "name": "Pico Mountain Updated 3 hours ago · Ikon Pass",
    "st": "VT",
    "pass": "",
    "slug": "pico-mountain-at-killington",
@@ -3032,7 +3032,7 @@
    "snow": null
   },
   {
-   "name": "Saskadena Six Updated 2 hours ago · Indy Pass",
+   "name": "Saskadena Six Updated 5 hours ago · Indy Pass",
    "st": "VT",
    "pass": "",
    "slug": "suicide-six",
@@ -3046,7 +3046,7 @@
    "snow": null
   },
   {
-   "name": "Smugglers' Notch Updated 3 hours ago · Indy Pass",
+   "name": "Smugglers' Notch Updated 5 hours ago · Indy Pass",
    "st": "VT",
    "pass": "",
    "slug": "smugglers-notch-resort",
@@ -3060,7 +3060,7 @@
    "snow": null
   },
   {
-   "name": "Stowe Updated 12 hours ago · Epic Pass",
+   "name": "Stowe Updated 15 hours ago · Epic Pass",
    "st": "VT",
    "pass": "",
    "slug": "stowe-mountain-resort",
@@ -3074,7 +3074,7 @@
    "snow": null
   },
   {
-   "name": "Stratton Updated 10 hours ago · Ikon Pass",
+   "name": "Stratton Updated 13 hours ago · Ikon Pass",
    "st": "VT",
    "pass": "",
    "slug": "stratton-mountain",
@@ -3088,7 +3088,7 @@
    "snow": null
   },
   {
-   "name": "Sugarbush Updated 2 hours ago · Ikon Pass",
+   "name": "Sugarbush Updated 5 hours ago · Ikon Pass",
    "st": "VT",
    "pass": "",
    "slug": "sugarbush",
@@ -3102,7 +3102,7 @@
    "snow": null
   },
   {
-   "name": "49° North Updated 4 hours ago · Indy Pass",
+   "name": "49° North Updated 7 hours ago · Indy Pass",
    "st": "WA",
    "pass": "",
    "slug": "49-degrees-north",
@@ -3130,7 +3130,7 @@
    "snow": null
   },
   {
-   "name": "Bluewood Updated 4 hours ago · Indy Pass",
+   "name": "Bluewood Updated 6 hours ago · Indy Pass",
    "st": "WA",
    "pass": "",
    "slug": "bluewood",
@@ -3144,7 +3144,7 @@
    "snow": null
   },
   {
-   "name": "Crystal Mountain Updated 3 hours ago · Ikon Pass",
+   "name": "Crystal Mountain Updated 5 hours ago · Ikon Pass",
    "st": "WA",
    "pass": "",
    "slug": "crystal-mountain-wa",
@@ -3158,7 +3158,7 @@
    "snow": null
   },
   {
-   "name": "Mission Ridge Updated 4 hours ago",
+   "name": "Mission Ridge Updated 6 hours ago",
    "st": "WA",
    "pass": "",
    "slug": "mission-ridge",
@@ -3172,7 +3172,7 @@
    "snow": null
   },
   {
-   "name": "Mt. Baker Updated 8 hours ago",
+   "name": "Mt. Baker Updated 11 hours ago",
    "st": "WA",
    "pass": "",
    "slug": "mt-baker",
@@ -3200,7 +3200,7 @@
    "snow": null
   },
   {
-   "name": "Stevens Pass Updated 32 minutes ago · Epic Pass",
+   "name": "Stevens Pass Updated 3 hours ago · Epic Pass",
    "st": "WA",
    "pass": "",
    "slug": "stevens-pass-resort",
@@ -3228,7 +3228,7 @@
    "snow": null
   },
   {
-   "name": "White Pass Updated 4 hours ago · Indy Pass",
+   "name": "White Pass Updated 7 hours ago · Indy Pass",
    "st": "WA",
    "pass": "",
    "slug": "white-pass",
@@ -3242,7 +3242,7 @@
    "snow": null
   },
   {
-   "name": "Grand Targhee Updated 6 hours ago · Mountain Collective",
+   "name": "Grand Targhee Updated 9 hours ago · Mountain Collective",
    "st": "WY",
    "pass": "",
    "slug": "grand-targhee-resort",
@@ -3256,7 +3256,7 @@
    "snow": null
   },
   {
-   "name": "Hogadon Basin Updated 6 hours ago",
+   "name": "Hogadon Basin Updated 9 hours ago",
    "st": "WY",
    "pass": "",
    "slug": "hogadon",
@@ -3270,7 +3270,7 @@
    "snow": null
   },
   {
-   "name": "Jackson Hole Updated 8 hours ago · Ikon Pass, Mountain Collective",
+   "name": "Jackson Hole Updated 10 hours ago · Ikon Pass, Mountain Collective",
    "st": "WY",
    "pass": "",
    "slug": "jackson-hole",
@@ -3312,7 +3312,7 @@
    "snow": null
   },
   {
-   "name": "Snow King Updated 6 hours ago · Indy Pass",
+   "name": "Snow King Updated 9 hours ago · Indy Pass",
    "st": "WY",
    "pass": "",
    "slug": "snow-king-resort",
@@ -3326,7 +3326,7 @@
    "snow": null
   },
   {
-   "name": "Snowy Range Updated 10 hours ago",
+   "name": "Snowy Range Updated 13 hours ago",
    "st": "WY",
    "pass": "",
    "slug": "snowy-range-ski-recreation-area",
@@ -3340,7 +3340,7 @@
    "snow": null
   },
   {
-   "name": "White Pine Updated 6 hours ago · Indy Pass",
+   "name": "White Pine Updated 9 hours ago · Indy Pass",
    "st": "WY",
    "pass": "",
    "slug": "white-pine-ski-area",
